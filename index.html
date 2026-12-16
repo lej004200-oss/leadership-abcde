@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4EEE1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
+<meta name="description" content="《리더십 ABCDE》 독자용 자가진단. 18문항 핵심 진단과 72문항 정밀 진단으로 여섯 영역(성과 책임·행동·소통·의사결정·권한위임·인재격상)을 재고 방사형 차트로 보여 줍니다.">
+<title>『리더십 ABCDE』자가진단</title>
+<style>
+:root{
+  --paper:#F4EEE1; --paper-2:#FAF5E9; --card:#FFFCF4;
+  --ink:#1A1916; --ink-2:#57534A; --ink-3:#8C867A;
+  --rule:#DAD0BB; --rule-2:#E7DFCD;
+  --blue:#0032A1; --blue-2:#00236F; --tint:#E9EEF8; --on-blue:#FFFFFF;
+  --seal:#A5382A;
+  --sh:0 1px 0 rgba(60,45,15,.03), 0 14px 34px -26px rgba(50,38,10,.55);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#121316; --paper-2:#17181D; --card:#1C1E24;
+    --ink:#EDE7DA; --ink-2:#A8A296; --ink-3:#7A756B;
+    --rule:#343741; --rule-2:#282B33;
+    --blue:#9BB6FF; --blue-2:#C3D2FF; --tint:#1B2438; --on-blue:#101319;
+    --seal:#D68C7C;
+    --sh:0 1px 0 rgba(0,0,0,.25), 0 14px 34px -26px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html{margin:0;padding:0;-webkit-text-size-adjust:100%}
+body{
+  margin:0;padding:0;background:var(--paper);color:var(--ink);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark){ body::before{opacity:.22} }
+#app{position:relative;z-index:1}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ul,ol{margin:0;padding:0;list-style:none}
+p{margin:0}
+a{color:var(--blue);text-decoration:none}
+.wrap{width:100%;max-width:600px;margin:0 auto;padding:0 22px}
+.screen{padding-bottom:calc(52px + env(safe-area-inset-bottom))}
+.serif{font-family:'Hahmlet',serif}
+.num{font-family:'Bodoni Moda','Hahmlet',serif;font-variant-numeric:lining-nums}
+
+/* ── 머리글 */
+.masthead{display:flex;align-items:baseline;justify-content:space-between;padding:18px 0 9px;border-bottom:1px solid var(--rule)}
+.masthead span{font-size:10.5px;letter-spacing:.15em;color:var(--ink-3)}
+.masthead span:last-child{text-align:right;white-space:nowrap}
+.masthead b{font-weight:600;color:var(--ink-2)}
+.dbl{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);height:5px;margin-top:2px}
+
+/* ── 표지 */
+.hero{position:relative;padding:28px 0 8px;overflow:hidden}
+.hero-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hero-title{min-width:0;flex:1}
+.hero-cover{width:70px;height:auto;flex:none;filter:drop-shadow(0 8px 14px rgba(18,22,32,.18))}
+.eyebrow{font-size:13px;letter-spacing:.1em;color:var(--blue);font-weight:600;margin-bottom:10px}
+.display{font-family:'Hahmlet',serif;margin:0;line-height:1.15;letter-spacing:-.03em;font-size:clamp(18.5px,5vw,38px);font-weight:800;color:var(--ink);white-space:nowrap}
+.hero-rule{display:flex;align-items:center;gap:10px;margin:18px 0 12px}
+.hero-rule::before,.hero-rule::after{content:"";flex:1;height:1px;background:var(--rule)}
+.hero-rule span{font-size:17px;font-weight:700;letter-spacing:.08em;color:var(--ink);padding-left:.08em}
+.hero-lead{font-size:16px;color:var(--ink-2);line-height:1.68;word-break:keep-all}
+.home-fw{padding:6px 0}
+.hexmark{display:block;width:100%;max-width:330px;height:auto;margin:12px auto 4px;color:var(--blue);pointer-events:none}
+.hexmark .fw-ring{fill:none;stroke:var(--rule);stroke-width:1.6}
+.hexmark .fw-spoke{stroke:var(--blue);stroke-width:2;opacity:.45}
+.hexmark .fw-core{fill:var(--blue);stroke:var(--blue);stroke-width:1.5}
+.hexmark .fw-core-in{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1}
+.hexmark .fw-core-t{fill:var(--on-blue);font-family:'Bodoni Moda','Hahmlet',serif;font-size:15.5px;font-weight:700;letter-spacing:.01em}
+.hexmark .fw-core-ko{fill:rgba(255,255,255,.88);font-family:'Pretendard',sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.04em}
+.hexmark .fw-node{fill:var(--card);stroke:var(--blue);stroke-width:1.8}
+.hexmark .fw-node-in{fill:none;stroke:var(--rule);stroke-width:.8}
+.hexmark .fw-node-t{fill:var(--blue);font-family:'Bodoni Moda','Hahmlet',serif;font-size:20px;font-weight:700}
+.hexmark .fw-lbl{fill:var(--blue);font-family:'Bodoni Moda','Hahmlet',serif;font-size:12.5px;font-style:italic;font-weight:600;opacity:.92}
+.hexmark .fw-ko{fill:var(--ink-2);font-family:'Pretendard',sans-serif;font-size:11.5px;font-weight:600}
+
+/* ── 진단 선택 */
+.modes{display:grid;gap:12px;margin-top:28px}
+.mode{display:flex;align-items:flex-start;gap:13px;width:100%;text-align:left;background:var(--card);border:1px solid var(--rule-2);border-radius:16px;padding:17px 16px;box-shadow:var(--sh);transition:transform .16s ease,border-color .16s ease}
+.mode:active{transform:scale(.988);border-color:var(--rule)}
+.mode .no{font-family:'Bodoni Moda',serif;font-size:14px;color:var(--blue);padding-top:3px;letter-spacing:.06em}
+.mode .bd{flex:1;min-width:0}
+.mode .t{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-family:'Hahmlet',serif;font-size:19px;font-weight:700;line-height:1.3}
+.mode .n{font-family:'Pretendard',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.04em;border:1px solid var(--rule);border-radius:999px;padding:2px 8px;color:var(--ink-2)}
+.mode .d{display:block;font-size:14.5px;color:var(--ink-2);margin-top:5px;word-break:keep-all}
+.mode .m{display:block;font-size:12.5px;color:var(--ink-3);margin-top:9px;letter-spacing:.02em}
+.mode .go{color:var(--blue);font-size:18px;padding-top:2px}
+
+/* ── 지난 진단 */
+.last{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:13px 15px;border:1px dashed var(--rule);border-radius:12px;background:transparent;text-align:left}
+.last .sn{font-family:'Bodoni Moda',serif;font-size:19px;color:var(--blue)}
+.last .tx{font-size:12.5px;color:var(--ink-2);line-height:1.45}
+.last .ar{margin-left:auto;color:var(--blue);font-size:15px}
+
+/* ── 영역 목록 */
+.idx{margin-top:34px;padding-top:20px;border-top:1px solid var(--rule)}
+.idx-h{font-size:13px;letter-spacing:.12em;color:var(--ink-2);font-weight:700;margin-bottom:8px}
+.idx li{display:flex;align-items:baseline;gap:9px;padding:9px 0;border-bottom:1px dotted var(--rule-2)}
+.idx li:last-child{border-bottom:0}
+.idx b{font-family:'Bodoni Moda',serif;font-size:12.5px;color:var(--blue);width:20px;flex:none;font-weight:600}
+.idx .nm{font-size:14px;font-weight:600}
+.idx .sub{font-size:12px;color:var(--ink-3);margin-left:auto;text-align:right;word-break:keep-all}
+
+/* ── 진단 결과 사례 */
+.sample-card{background:var(--card);border:1px solid var(--rule-2);border-radius:16px;padding:16px;box-shadow:var(--sh);margin-top:10px}
+.sample-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.sample-score{font-family:'Hahmlet',serif;font-weight:700;font-size:32px;line-height:1;color:var(--blue)}
+.sample-unit{font-size:12px;color:var(--ink-3)}
+.sample-badge{font-size:11px;font-weight:700;color:var(--blue);border:1px solid var(--blue);border-radius:999px;padding:3px 9px}
+.sample-radar{max-width:300px;margin:4px auto}
+.sample-points{display:grid;gap:8px;margin-top:8px;padding-top:12px;border-top:1px dotted var(--rule-2)}
+.sp-item{display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.sp-tag{flex:none;width:auto !important;white-space:nowrap;font-family:'Pretendard',sans-serif;font-size:11.5px;font-weight:800;letter-spacing:.03em;color:var(--blue);background:var(--tint);border-radius:6px;padding:3px 8px;margin-top:2px}
+.sp-tag.low{color:var(--seal);background:rgba(162,56,42,.1)}
+.sp-tag.act{color:#1b6b45;background:rgba(27,107,69,.12)}
+.tc-r.act{color:#1b6b45}
+.tc-s.act{color:#1b6b45;font-size:15px}
+.tc-sub,.tc-ex{margin-top:11px;padding:10px 12px;border-radius:10px;background:var(--paper-2);font-size:12.8px;line-height:1.65;color:var(--ink-2);word-break:keep-all}
+.tc-sub b,.tc-ex b{display:block;font-size:10px;letter-spacing:.1em;color:var(--blue);margin-bottom:3px}
+.tc-ex.low b{color:var(--seal)}
+.tc-read{margin-top:11px;font-size:12px;color:var(--ink-2)}
+.tc-read b{display:block;font-size:10px;letter-spacing:.1em;color:var(--ink-3);margin-bottom:5px}
+.tc-read ul{list-style:none;padding:0;margin:0}
+.tc-read li{display:flex;gap:8px;padding:4px 0;border-bottom:1px dotted var(--rule-2)}
+.tc-read li:last-child{border-bottom:0}
+.tc-read li em{font-family:'Bodoni Moda',serif;font-style:normal;color:var(--ink-3);width:54px;flex:none}
+
+/* ── 꼬리 */
+.foot{margin-top:36px;padding-top:18px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-3);line-height:1.8}
+.foot a{color:var(--blue);font-weight:600}
+.foot .cp{margin-top:10px;letter-spacing:.02em}
+
+/* ── 문항 */
+.q-top{display:flex;align-items:center;gap:12px;padding:16px 0 13px}
+.q-x{width:34px;height:34px;flex:none;border:1px solid var(--rule);border-radius:50%;display:grid;place-items:center;color:var(--ink-2);font-size:13px;line-height:1}
+.q-ch{font-size:12px;color:var(--ink-3);min-width:0}
+.q-ch b{display:block;font-family:'Hahmlet',serif;font-size:14.5px;font-weight:700;color:var(--ink);letter-spacing:0}
+.q-count{margin-left:auto;font-family:'Bodoni Moda',serif;font-size:16px;color:var(--ink-2);flex:none}
+.q-count i{font-style:normal;font-size:12px;color:var(--ink-3)}
+.segs{display:flex;gap:4px;padding-bottom:18px}
+.seg{flex:1;height:3px;border-radius:2px;background:var(--rule-2);overflow:hidden}
+.seg i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s ease}
+.seg.cur{background:var(--rule)}
+.q-card{background:var(--card);border:1px solid var(--rule-2);border-radius:18px;padding:20px 18px 18px;box-shadow:var(--sh)}
+.q-meta{display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:.05em;color:var(--ink-3);margin-bottom:13px}
+.q-area{color:var(--blue);font-weight:700}
+.q-text{font-family:'Hahmlet',serif;font-size:20px;line-height:1.66;font-weight:500;letter-spacing:-.012em;margin:0 0 18px;word-break:keep-all;overflow-wrap:anywhere}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:1px solid var(--rule);border-radius:11px;padding:13px 14px;background:var(--paper-2);transition:background .14s,border-color .14s,transform .14s}
+.opt:active{transform:scale(.99)}
+.opt .k{width:25px;height:25px;flex:none;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;font-family:'Bodoni Moda',serif;font-size:12.5px;color:var(--ink-3);transition:background .14s,color .14s,border-color .14s}
+.opt .l{font-size:15.5px;color:var(--ink-2)}
+.opt.sel{border-color:var(--blue);background:var(--tint)}
+.opt.sel .k{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+.opt.sel .l{color:var(--ink);font-weight:600}
+.q-nav{position:sticky;bottom:0;display:flex;gap:9px;margin-top:16px;padding:13px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,rgba(0,0,0,0) 0%,var(--paper) 30%,var(--paper) 100%)}
+.btn{flex:1;border-radius:12px;padding:14px;font-size:14.5px;font-weight:600;border:1px solid var(--rule);background:var(--card);color:var(--ink-2);text-align:center}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+.btn[disabled]{opacity:.35}
+.btn.pri[disabled]{background:var(--rule-2);border-color:var(--rule-2);color:var(--ink-3);opacity:1}
+.q-hint{font-size:11px;color:var(--ink-3);text-align:center;padding-bottom:8px}
+
+/* ── 결과 */
+.res{padding-top:20px}
+.wrap.result{max-width:1040px}
+.res-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{font-size:10.5px;letter-spacing:.1em;color:var(--ink-3);border:1px solid var(--rule);border-radius:999px;padding:3px 9px}
+.stamp{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;letter-spacing:.16em;font-weight:700;color:var(--seal);border:1px solid var(--seal);border-radius:3px;padding:4px 8px;transform:rotate(-1.2deg)}
+.score-hero{display:flex;align-items:flex-end;gap:12px;margin:16px 0 4px}
+.score-num{font-family:'Hahmlet',serif;font-weight:700;font-size:clamp(66px,20vw,92px);line-height:.82;color:var(--blue);letter-spacing:-.03em}
+.score-unit{font-size:13px;color:var(--ink-3);padding-bottom:9px;letter-spacing:.04em}
+.grade{font-family:'Hahmlet',serif;font-size:16px;font-weight:700;margin-top:8px}
+.grade-sub{font-size:13px;color:var(--ink-2);margin-top:4px;word-break:keep-all}
+.balance{margin-top:16px;padding:15px 16px;border:1px solid var(--rule-2);border-radius:14px;background:var(--card);box-shadow:var(--sh)}
+.bh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.bh .k{font-size:10.5px;letter-spacing:.14em;color:var(--ink-3);font-weight:700}
+.bh .v{font-size:11.5px;font-weight:700;color:var(--blue);border:1px solid var(--blue);border-radius:999px;padding:2px 8px;letter-spacing:.02em}
+.bt{font-size:13px;color:var(--ink-2);line-height:1.65;word-break:keep-all}
+.radar-card{background:var(--card);border:1px solid var(--rule-2);border-radius:18px;padding:6px 4px 0;box-shadow:var(--sh);margin-top:14px}
+.radar{display:block;width:100%;height:auto;overflow:visible}
+.radar .rg{fill:none;stroke:var(--rule);stroke-width:1}
+.radar .sp{stroke:var(--rule);stroke-width:1}
+.radar .poly{fill:var(--tint);stroke:var(--blue);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.radar .dot{fill:var(--card);stroke:var(--blue);stroke-width:2.4}
+.radar .rl{fill:var(--ink-3);font-size:9.5px;font-family:'Bodoni Moda',serif;paint-order:stroke;stroke:var(--card);stroke-width:3.4px;stroke-linejoin:round}
+.radar .ax-l{fill:var(--blue);font-size:14.5px;font-family:'Bodoni Moda',serif;font-weight:700}
+.radar .ax-n{fill:var(--ink-2);font-size:13px;font-family:'Pretendard',sans-serif;font-weight:500}
+.radar .ax-s{fill:var(--ink-3);font-size:11.5px;font-family:'Bodoni Moda',serif}
+.radar .ax-s2{fill:var(--ink-3);font-size:12.5px;font-family:'Hahmlet',serif;font-weight:600}
+.radar-cap{font-size:10.5px;color:var(--ink-3);text-align:center;padding:0 0 10px;letter-spacing:.03em}
+.rows{margin-top:8px}
+.row{display:grid;grid-template-columns:30px 1fr 44px;align-items:center;gap:9px;padding:10px 2px;border-bottom:1px solid var(--rule-2)}
+.row:last-child{border-bottom:0}
+.row .l{font-family:'Bodoni Moda',serif;font-size:12px;color:var(--blue);font-weight:600}
+.row .nm{font-size:13.5px;font-weight:600}
+.row .bar{height:4px;border-radius:2px;background:var(--rule-2);overflow:hidden;margin-top:6px}
+.row .bar i{display:block;height:100%;background:var(--blue);border-radius:2px;transition:width .5s ease}
+.row .v{font-family:'Hahmlet',serif;font-weight:600;font-size:17px;text-align:right}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:30px 0 4px;padding-top:16px;border-top:1px solid var(--rule)}
+.sec-h h2{font-family:'Hahmlet',serif;font-size:17px;font-weight:800;margin:0;letter-spacing:-.01em}
+.sec-h span{font-size:11px;color:var(--ink-3);letter-spacing:.06em}
+.top-card{background:var(--card);border:1px solid var(--rule-2);border-radius:16px;padding:17px 16px;margin-top:10px;box-shadow:var(--sh)}
+.tc-h{display:flex;align-items:center;justify-content:space-between}
+.tc-r{font-size:10.5px;letter-spacing:.12em;font-weight:800;color:var(--blue)}
+.tc-r.low{color:var(--seal)}
+.tc-s{font-family:'Hahmlet',serif;font-weight:700;font-size:19px;color:var(--blue)}
+.tc-s.low{color:var(--seal)}
+.tc-t{font-family:'Hahmlet',serif;font-size:16px;font-weight:700;margin:6px 0 4px;line-height:1.4}
+.tc-band{font-size:12px;color:var(--ink-3);margin-bottom:9px;letter-spacing:.01em;word-break:keep-all}
+.tc-t .band{font-size:12.5px;color:var(--ink-3)}
+.tc-b{font-size:14.8px;color:var(--ink-2);line-height:1.72;word-break:keep-all}
+.tc-a{margin-top:12px;padding:12px 14px;background:var(--paper-2);border-left:2px solid var(--blue);border-radius:0 8px 8px 0;font-size:14.5px;line-height:1.7;color:var(--ink-2);word-break:keep-all}
+.tc-a b{display:block;font-size:11px;letter-spacing:.12em;color:var(--blue);margin-bottom:4px}
+.tc-ref{font-size:11px;color:var(--ink-3);margin-top:9px;letter-spacing:.02em}
+details.acc{border-top:1px solid var(--rule-2)}
+details.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:13px 2px;font-size:14px}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary .l{font-family:'Bodoni Moda',serif;font-size:12px;color:var(--blue);width:18px;flex:none}
+details.acc summary .v{margin-left:auto;font-family:'Hahmlet',serif;font-weight:600;font-size:15px;color:var(--ink-2)}
+details.acc summary .plus{font-size:12px;color:var(--ink-3);width:12px;text-align:center}
+details[open].acc summary .plus{color:var(--blue)}
+.acc-body{padding:0 2px 16px;font-size:13px;color:var(--ink-2);line-height:1.7}
+.acc-body h4{font-size:10px;letter-spacing:.14em;color:var(--blue);margin:12px 0 5px;font-weight:800}
+.acc-body p{word-break:keep-all}
+.acc-body .q{font-family:'Hahmlet',serif;font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:2px}
+.acc-body li{display:flex;gap:8px;padding:4px 0;font-size:12px;border-bottom:1px dotted var(--rule-2)}
+.acc-body li em{font-family:'Bodoni Moda',serif;font-style:normal;color:var(--ink-3);width:56px;flex:none}
+.actions{display:grid;gap:9px;margin-top:24px}
+.wide{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:15px;border-radius:13px;font-size:14.5px;font-weight:700;border:1px solid var(--blue);background:var(--blue);color:var(--on-blue)}
+.wide.ghost{background:transparent;border-color:var(--rule);color:var(--ink-2);font-weight:600}
+.wide.warn{background:var(--seal);border-color:var(--seal);color:#fff}
+.fine{margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);font-size:11px;color:var(--ink-3);line-height:1.8}
+.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--paper);font-size:12.5px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:9;max-width:86vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.textlink{display:block;width:100%;text-align:center;margin-top:14px;font-size:12.5px;color:var(--ink-3);text-decoration:underline;text-underline-offset:3px}
+.tc-t .band{display:block;font-family:'Pretendard',sans-serif;font-size:12.5px;font-weight:400;color:var(--ink-3);margin-top:3px;line-height:1.45}
+
+/* ── 넓은 화면 */
+@media (min-width:900px){
+  .wrap{max-width:660px}
+  .wrap.home{max-width:1020px;padding:0 34px}
+  .home-top{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:48px;align-items:center;margin-top:20px}
+  .home-top .modes{margin-top:0}
+  .home-fw .hexmark{max-width:370px;margin:0 auto}
+  .hero{padding:36px 0 10px}
+  .idx{max-width:none}
+  .sample-card{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:center;padding:22px 24px}
+  .sample-radar{margin:0}
+  .foot{max-width:none}
+  .wrap.result{max-width:1060px;padding:0 34px}
+  .res-grid{display:grid;grid-template-columns:minmax(360px,430px) minmax(0,1fr);gap:40px;align-items:start;margin-top:6px}
+  .res-left{position:sticky;top:24px}
+  .res-right>.sec-h:first-of-type{margin-top:8px;padding-top:0;border-top:0}
+  .hero{padding:52px 0 34px}
+  .mode{padding:20px 20px}
+}
+
+/* ── 아주 좁은 화면 */
+@media (max-width:379px){
+  .br-desk{display:none}
+  .q-text{font-size:17.5px;line-height:1.62}
+  .q-card{padding:18px 15px 16px}
+  .opt{padding:11px 12px}
+  .opt .l{font-size:13.5px}
+  .hero-lead{font-size:14px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+'use strict';
+var AREAS=[{"id": "A", "letter": "A", "name": "성과 책임", "en": "Accountability", "ch": "1장", "pages": "p.25–59", "quizPage": "p.58–59", "sub": "구성원의 역량으로 리더십을 증명하라!", "short": "결과를 만들고, 설명하고, 끝까지 책임진다", "def": "내가 가진 사람·시간·예산·역량·정보·권한(Account)을 능력(Ability) 있게 만들고, 그 결과를 설명하고 책임지는 것. 결과에 대한 주인의식·설명 책임·실행 책임을 함께 담는다. (p.27–28)", "bands": [{"min": 8, "title": "성과 책임이 이미 시스템으로 자리 잡았습니다", "text": "결과가 어긋났을 때 원인을 분석해 ‘무엇을 바꿀지’ 설명하고, 상부의 비판은 내가 막고 공은 구성원에게 돌리는 방패형 리더십이 몸에 배어 있습니다. 구성원들도 ‘모든 책임은 리더가 진다’는 것을 신뢰로 느끼고 있을 것입니다.", "action": "다음 단계는 영웅주의를 넘어 시스템 빌더가 되는 일입니다. 나와 에이스가 자리를 비워도 팀이 성과를 내는 판(1+1=10)을 만들고, 구성원을 ‘역량 × 성품’ 좌표에 매칭해 핵심 인재에는 완전한 위임, 성장 잠재형에는 1:1 밀착 훈련, 불성실한 인재에는 데이터 기반 목표 관리를 적용해 보세요."}, {"min": 6, "title": "책임은 지지만, 설명과 후속 조치에서 한 걸음이 남았습니다", "text": "대체로 책임을 회피하지 않으나, 결과가 나빴을 때 ‘지시받은 대로 했다’는 역할 책임(Responsibility)으로 흐를 여지가 있습니다. Accountability는 원인 분석과 후속 조치까지 한 흐름으로 이어져야 완성됩니다.", "action": "이번 달 목표 미달 건 하나를 골라 ‘무엇이 일어났나 → 무엇을 바꿀 것인가 → 언제까지’를 한 장으로 정리해 상사와 구성원에게 같은 내용으로 설명해 보세요. 일을 시작하기 전 목적과 맥락을 먼저 공유하고, 잘된 점은 그 자리에서 인정하는 수시 피드백을 함께 실천하면 명쾌함(Clarity)이 살아납니다."}, {"min": 4, "title": "역할 수행에 머물러 있습니다", "text": "맡은 일은 하지만, 문제가 생겼을 때 구성원 탓이나 외부 환경 탓으로 기우는 순간이 있습니다. 구성원이 실패했다면 그것은 리더가 자원과 방향을 제대로 주지 못한 결과라는 관점이 필요합니다.", "action": "다음 회의에서 ‘이번 주 내 결정과 그 책임’을 먼저 말하고, 실패한 일에는 ‘내가 무엇을 못 했는지’를 먼저 한 문장 밝혀 보세요. 상부의 질타가 오면 회의 자리에서 구성원 대신 내가 답하는 방패형 리더십을 3주간 의식적으로 연습해 보세요."}, {"min": 0, "title": "성과 책임이 아직 구호에 가깝습니다", "text": "책임을 강조하지만, 말과 행동 사이의 간격이 신뢰를 갉아먹고 있을 가능성이 큽니다. 구성원은 리더의 말이 아니라 ‘말한 대로 행하는지’를 보고 따릅니다. 신뢰는 역량·개방성·관심·일관성의 곱이라, 하나만 0이어도 무너집니다.", "action": "지난 3개월간 구성원에게 한 약속 중 아직 행동으로 옮기지 않은 것 하나를 이번 주에 이행하고, 그 사실을 구성원에게 알리세요. 그다음 ‘목표 미달 시 원인과 후속 조치를 내가 먼저 설명하는 자리’를 정기 회의에 붙이면 신뢰의 토대가 다시 깔립니다."}], "ask": "구성원에게 약속한 말 중 아직 행동으로 옮기지 않은 것은 무엇인가?", "askPage": "p.51", "read": [["p.25–30", "리더의 성과 책임이란"], ["p.31–34", "방패형 리더십의 힘"], ["p.35–39", "성과를 끌어올리는 수시 피드백"], ["p.40–45", "1+1=10의 판을 짜는 시스템 빌더"], ["p.46–51", "언행일치와 신뢰의 4대 기반"], ["p.52–57", "역량 × 성품 기반 인재 단련"]]}, {"id": "B", "letter": "B", "name": "행동·품격", "en": "Behavior", "ch": "2장", "pages": "p.65–101", "quizPage": "p.100–101", "sub": "말이 아닌 행동을 보여라!", "short": "반복되는 행동이 조직의 문화로 복제된다", "def": "모든 구성원에게 드러나는 리더의 평소 행동·거동·품행·태도. 사람들은 리더의 말은 귀담아듣지 않지만 행동은 따라 한다. (p.64, p.230)", "bands": [{"min": 8, "title": "행동으로 기준을 세우고 있습니다", "text": "작은 행동이 조직에 복제된다는 것을 알고, 언행일치로 신뢰를 쌓고 있습니다. 구성원들은 당신의 말보다 걸음걸이와 표정에서 기준을 배웁니다.", "action": "이제 그 기준을 사람이 아니라 구조에 남기세요. ‘우리 팀이 지키는 다섯 가지 행동’을 만들어 회의와 온보딩에서 쓰면, 당신이 없어도 문화가 유지됩니다. 장기적 탐욕(대의명분과 장기 실리의 조화)의 관점에서 지금의 손실을 감수할 결정도 하나 정해 보세요."}, {"min": 6, "title": "기준은 있으나, 바쁜 날 흔들립니다", "text": "옳은 기준을 알고 있으나, 일이 몰리는 날의 말투와 표정에서 기준이 흔들릴 수 있습니다. 리더의 사소한 말투와 대응 방식이 그대로 대물림된다는 점을 기억해야 합니다.", "action": "이번 주 회의에서 원칙을 어긴 일은 지위고하를 막론하고 한 번은 분명히 짚고, 동시에 그 사람의 고충을 따로 물어보세요. 따뜻한 인(仁)과 냉철한 엄(嚴)을 한 사건 안에서 함께 쓰는 연습입니다."}, {"min": 4, "title": "행동이 문화가 된다는 인식이 아직 약합니다", "text": "일상의 행동 패턴이 문화로 복제된다는 전제가 약합니다. 정작 구성원은 회의실의 표정과 출근길 인사에서 리더의 진짜 기준을 읽습니다.", "action": "3일 동안 나의 인사·표정·말투를 퇴근 후 한 줄씩 기록해 보세요. 팀원이 따라 했으면 좋겠는 행동과 아닌 행동이 갈라집니다. 그중 하나를 골라 내일부터 의식적으로 반복하세요. 내면의 바름이 외면의 품격으로 드러나야 가짜 기세가 되지 않습니다."}, {"min": 0, "title": "말과 행동 사이에 간격이 있습니다", "text": "말로는 강조하지만 행동이 따라가지 못하는 지점이 있습니다. 구성원은 화려한 언변이 아니라 말과 행동의 일치를 보고 따릅니다.", "action": "가장 최근에 ‘말과 다르게 행동한’ 사례를 하나 떠올리고, 이번 주 안에 그 약속을 지키거나 정정해 사과하세요. 신뢰는 정정에서 다시 시작됩니다. 그리고 회의에서 강조할 원칙은 딱 하나로 줄여, 그 하나를 30일 동안 몸으로 증명하세요."}], "ask": "나는 구성원에게 강조한 원칙을 행동으로 지키고 있는가?", "askPage": "p.93", "read": [["p.65–69", "반복적인 행동은 조직 문화가 된다"], ["p.70–73", "닮고 싶은 리더, 닮아가는 리더"], ["p.74–78", "장기적 탐욕"], ["p.79–83", "따뜻한 인(仁) 뒤의 냉철한 엄(嚴)"], ["p.84–88", "내면의 바름을 외면의 품격으로"], ["p.89–93", "언행일치를 삶으로 증명하기"], ["p.94–99", "1%의 가능성을 기회로"]]}, {"id": "C", "letter": "C", "name": "소통", "en": "Communication", "ch": "3장", "pages": "p.107–143", "quizPage": "p.142–143", "sub": "마음부터 움직여라!", "short": "침묵을 읽고, 말 너머의 맥락을 듣는다", "def": "조직의 맥락과 의도를 질문·경청·피드백으로 명확히 정렬하고, 정서적 유대와 갈등 관리를 통해 가고자 하는 방향으로 설득해 내는 언어적·비언어적 대화 과정. (p.230)", "bands": [{"min": 8, "title": "듣는 리더입니다", "text": "회의의 침묵을 불통의 신호로 읽고, 쓴소리를 경청하며, 질문으로 상대의 사고를 여는 소통이 자리 잡았습니다. 구성원은 당신 앞에서 말해도 안전하다고 느낍니다.", "action": "다음 단계는 갈등을 성장의 씨앗으로 다루는 일입니다. 건전한 과업 갈등을 의도적으로 설계하고, 비공식 자리에서 올라온 불평을 심층 질문으로 조직의 핵심 이슈로 승격시켜 보세요. 사람 수가 늘수록 갈등 조합은 N×(N-1)/2로 빠르게 늘어납니다."}, {"min": 6, "title": "듣지만, 때로 결론을 서두릅니다", "text": "이해하려는 태도는 있으나 바쁠 때 결론을 서두르며 상대의 의도를 지나칠 수 있습니다. 특히 ‘아~ 네…’ 같은 대답 뒤에 숨은 낌새를 놓치기 쉽습니다.", "action": "이번 주 대화 세 번만, 상대가 말을 마친 뒤 3초를 기다리고 ‘방금 그 말, 조금 더 듣고 싶어요’라고 물어보세요. 말의 내용이 아니라 표정·제스처·감정 온도를 확인하는 연습이 점수를 끌어올립니다."}, {"min": 4, "title": "전달은 하지만, 경청이 얕습니다", "text": "공식 회의의 침묵을 동의로 해석할 위험이 있습니다. 직급이 올라갈수록 쓴소리가 줄어드는데, 그것을 불통의 신호로 읽지 않으면 조직은 조용히 멈춥니다.", "action": "조용한 회의일수록 ‘반대 의견부터 들어보겠다’고 먼저 말하고, 정답을 주는 대신 ‘이 문제의 핵심이 뭔가요?’, ‘어떻게 하면 좋겠어요?’를 던져 보세요. 판단 없이 듣는 1:1 시간을 월 1회 고정하세요."}, {"min": 0, "title": "지시와 전달 중심의 소통입니다", "text": "소통을 ‘잘 설명하는 일’로 보고 있을 수 있습니다. 그러나 구성원이 말을 꺼내지 않는 이유는 대개 리더의 반응에 있습니다.", "action": "가장 조용한 구성원 한 명과 커피 한 잔 하며 ‘요즘 제일 답답한 게 뭐예요?’만 물어보세요. 답을 들은 뒤 반박하지 않고 ‘그럴 만하네요’로 받아 주는 것까지가 한 세트입니다. 이 한 번의 대화가 다음 발언을 만듭니다."}], "ask": "나의 반응은 다음 의견도 말하고 싶게 만들었는가?", "askPage": "p.114", "read": [["p.107–114", "침묵을 경계하고 Voice를 살리기"], ["p.115–119", "경청, 경청, 경청"], ["p.120–124", "말이 아닌 맥락을 읽기"], ["p.125–129", "비공식 소통과 이슈 레이징"], ["p.130–135", "본질을 찌르는 질문"], ["p.136–141", "갈등의 불씨를 성장의 씨앗으로"]]}, {"id": "D", "letter": "D", "name": "의사결정", "en": "Decision Making", "ch": "4장", "pages": "p.149–182", "quizPage": "p.181–182", "sub": "불확실성을 뚫고 결단하라!", "short": "적시에 결단하고, 끝까지 밀어붙인다", "def": "수많은 변수와 불확실성 속에서 상황을 객관적으로 분석하고, 이해관계를 조정·통제해 최선의 선택을 확정 짓는 판단 및 집행 과정. (p.230)", "bands": [{"min": 8, "title": "결단의 메커니즘이 몸에 배어 있습니다", "text": "맥락과 팩트로 문제를 정의하고, 70%의 정보로 결단하며, 되돌릴 수 없는 결정에만 무게를 싣는 판단이 자리 잡았습니다. 결정한 뒤에는 흔들리지 않고 밀어붙입니다.", "action": "다음 단계는 조직의 의사결정 속도를 올리는 일입니다. 가역적 결정(Type 2)을 과감히 아래로 위임하고 결재 단계를 걷어내세요. 회의에서 ‘이건 일방향 문인가, 양방향 문인가’를 먼저 묻는 습관이 조직의 결단력을 바꿉니다."}, {"min": 6, "title": "결정은 하지만, 속도와 무게의 배분이 남았습니다", "text": "결정을 미루지는 않으나, 완벽한 정보를 기다리다 골든타임을 놓치거나 반대로 비가역적 결정을 가볍게 다룰 수 있습니다. 모든 결정을 같은 무게로 다루면 조직이 느려집니다.", "action": "결정 앞에서 ‘실행 후에 수정할 수 있는가?’를 먼저 물으세요. 수정할 수 있으면 70%에서 결정하고, 수정할 수 없으면 어떤 근거를 더 확인해야 하는지만 적어 보세요. 이 한 줄이 판단을 가볍고 정확하게 만듭니다."}, {"min": 4, "title": "찬반이 팽팽할 때 미루는 경향이 있습니다", "text": "정답이 보이지 않는 딜레마에서 결정을 지연시키기 쉽습니다. 그러나 가장 나쁜 선택은 아무것도 하지 않는 것입니다. 원인 분석에 매몰되면 실행 대안이 사라집니다.", "action": "다음 결정에서 ‘So What? 지금 당장 풀어야 할 본질이 무엇인가’를 먼저 적고, 대안을 셋에서 하나로 베어내 보세요. 결정한 뒤에는 ‘내가 결정했으니 책임은 내가 진다’를 구성원에게 말로 밝히세요."}, {"min": 0, "title": "결정을 올리거나 피하고 있습니다", "text": "결정을 위로 넘기거나 회피하는 패턴이 있을 수 있습니다. 그러면 조직의 결정은 리더의 자리에서 멈추고, 구성원은 판단을 배우지 못합니다.", "action": "이번 주 안에 내 권한으로 끝낼 수 있는 작은 결정 다섯 개를 골라 직접 내리고, 결과를 기록하세요. 정당성·합리성·공정성 세 가지를 만족했는지 하루 뒤 되짚어 보는 것만으로 판단 근육이 붙습니다."}], "ask": "지금 내 앞의 결정은 실행 후에 수정할 수 있는가? 되돌리기 어렵다면 어떤 근거를 더 확인해야 하는가?", "askPage": "p.180", "read": [["p.149–154", "맥락과 본질을 꿰뚫는 판단"], ["p.155–159", "“So What?” 중심의 실행적 사고"], ["p.160–164", "Risk Taking 의사결정"], ["p.165–168", "우유부단보다 결단"], ["p.169–173", "정당성·합리성·공정성의 삼각축"], ["p.174–180", "속도·무게·직관의 세 가지 메커니즘"]]}, {"id": "E1", "letter": "E1", "name": "권한위임", "en": "Empowerment", "ch": "5장", "pages": "p.189–223", "quizPage": "p.222–223", "sub": "통제가 아닌 자율과 책임의 판을 깔아라!", "short": "방법이 아니라 목적과 자율성을 나눠 준다", "def": "구성원에게 실질적인 결정의 통제권을 내어주어 스스로의 잠재력을 실현하고, 자율적 성장의 주체로 만들어 차세대 리더로 육성하는 과정. (p.230)", "bands": [{"min": 8, "title": "맡기되, 내버려 두지 않습니다", "text": "Why와 목표를 주고, 의지(Will)와 역량(Skill) 좌표에 맞춰 위임의 크기를 다르게 디자인하며, 맡긴 뒤에도 상시 모니터링으로 제약을 풀어 주고 있습니다.", "action": "다음 단계는 위임의 장을 만드는 일입니다. 차세대 리더가 리더의 시각과 책임의 무게를 체감할 중요 프로젝트와 무대를 의도적으로 주세요. 그리고 당신이 맡을 수 있는 중요한 결정 하나를 목록에서 지워, 아래로 내려보내세요."}, {"min": 6, "title": "위임은 하지만, 손이 근질거립니다", "text": "맡기면서도 결과와 방법 사이에서 개입하고 싶어집니다. 떠넘기기·방치·간섭은 위임의 대표적 실패 유형입니다.", "action": "위임 전에 권한의 범위, 기대 결과물, 완료 기한, 의사결정 권한을 문서 한 장으로 합의하세요. 그 뒤에는 방법에 개입하지 않고 ‘어디서 막히면 알려 달라’만 남깁니다. 일의 의미 부여, 권한 부여, 지원과 자율성 보장 — 이 세 가지가 위임의 3대 Dos입니다."}, {"min": 4, "title": "급하면 직접 하게 됩니다", "text": "일이 급할 때 직접 처리하는 쪽으로 기웁니다. 그러면 리더가 병목이 되고 구성원은 수동적이 됩니다. 일을 줄이는 기술이 아니라 사람을 키우는 수단으로 위임을 다시 봐야 합니다.", "action": "‘내가 하면 30분, 맡기면 3주’인 일을 하나 정해 완주까지 맡겨 보세요. 중간에 대신 고치고 싶은 순간이 오면, 고치는 대신 질문 하나를 던지세요. 그 한 번이 다음 위임의 크기를 키웁니다."}, {"min": 0, "title": "위임이 떠넘기기나 방치에 가깝습니다", "text": "업무를 넘기는 데 그치거나, 반대로 무조건 맡기고 지원 없이 결과만 요구하고 있을 수 있습니다. 준비되지 않은 사람에게 칼을 쥐어주는 것은 방치이고, 잘 쓰는 사람의 손발을 묶는 것은 통제입니다.", "action": "구성원 각자의 의지와 역량을 먼저 관찰해 네 칸(높은 의지·낮은 역량 등)에 배치해 보세요. 그리고 이번 주 위임 한 건에 ‘왜 이 일이 중요한지’를 5분 설명하는 것부터 시작하세요. 의미를 모르는 위임은 부담으로만 남습니다."}], "ask": "최근 맡긴 일에서 구성원이 직접 설계하고 결정할 수 있었던 것은 무엇인가?", "askPage": "p.194", "read": [["p.189–193", "힘(Power)과 신뢰(Trust)를 나누는 위임"], ["p.194–199", "Will & Skill 매트릭스"], ["p.200–204", "위임의 3대 Dos & Don'ts"], ["p.205–210", "동기·인지·정서·행동을 일깨우는 설계"], ["p.211–216", "믿고 맡기되 방치하지 않는 모니터링"], ["p.217–221", "위임의 장과 차세대 리더 육성"]]}, {"id": "E2", "letter": "E2", "name": "인재격상", "en": "Elevation", "ch": "6장", "pages": "p.229–249", "quizPage": "p.248–249", "sub": "사람을 크게 세워 리더십을 완성하라!", "short": "사람을 누르는 중력을 덜어내고 한 차원 올린다", "def": "무능·무지·수동성의 중력을 덜어내고 구성원의 의식·역량·인격·지위를 한 단계 위로 끌어올리는 일. 시야의 고도화, 위상의 고위화, 의식의 고양화로 완성된다. (p.231–232)", "bands": [{"min": 8, "title": "사람을 세우는 리더입니다", "text": "구성원의 시야·위상·의식을 한 단계 올리고, 스스로 날게 하는 역할 모델링까지 하고 있습니다. 당신을 떠난 뒤에도 성장이 이어질 구조가 보입니다.", "action": "다음 단계는 인재 복제 시스템과 레거시입니다. 당신이 무대를 내려간 뒤에도 이어질 리더 파이프라인, 원칙, 교육의 틀을 문서로 남기세요. 칭찬이나 눈앞의 공로가 아니라 도토리를 심는 마음으로 시스템을 세우는 일입니다."}, {"min": 6, "title": "키우려 하지만, 대신 해결해 줍니다", "text": "사람을 키우려는 마음은 있으나, 일이 급하면 대신 해결해 주는 쪽으로 기웁니다. 그 편안함이 성장의 기회를 빼앗습니다.", "action": "이번 주 구성원이 막힌 일 하나를 ‘대신 해결하지 않고’ 질문으로만 도와 완주하게 해 보세요. 그리고 그 사람에게 책임과 권한이 붙은 작은 무대(발표, 협상, 개선 과제)를 하나 맡기세요. 위상이 올라가야 의식이 따라옵니다."}, {"min": 4, "title": "인재 육성이 가르침에 머물러 있습니다", "text": "육성을 ‘가르치고 지시하는 것’으로 보고 있을 수 있습니다. Elevation은 지식 전달이 아니라 책임과 권한의 무대를 주어 차원을 올리는 일입니다.", "action": "구성원 한 명을 골라 ‘올해 이 사람을 어디까지 세울 것인가’를 한 줄로 적고, 그에 맞는 무대를 하나 설계하세요. 시야의 고도화를 위해 조직 전체의 가치 사슬과 시장 변화를 설명하는 시간을 30분 만들어 주세요."}, {"min": 0, "title": "당장의 성과가 사람보다 앞서 있습니다", "text": "성과는 남지만 사람은 남지 않는 구조일 수 있습니다. 리더의 참된 유산은 성과에 머물지 않고, 그 성과를 만드는 과정에서 탄생한 또 다른 리더들로 완성됩니다.", "action": "이번 달 성과 보고에 ‘이 일을 통해 누가 무엇을 배웠는가’를 한 줄 넣어 보세요. 그리고 가장 오래 곁에 있는 구성원과 ‘앞으로 어떤 리더가 되고 싶은가’를 주제로 1시간 대화를 잡으세요. 그것이 인재 복제의 첫 씨앗입니다."}], "ask": "구성원이 내 행동을 보고 리더십을 배운다면, ABCDE 중 어떤 역량을 가장 분명히 배울 수 있으며, 나는 무엇을 더 보여주어야 하는가?", "askPage": "p.234", "read": [["p.229–234", "Elevation의 철학 · 시야·위상·의식"], ["p.235–239", "Role Modeling과 내재화"], ["p.240–243", "시스템적 인재 복제"], ["p.244–247", "리더십 레거시"]]}];
+var QUESTIONS=[{"id": "A-1", "area": "A", "no": 1, "page": "p.25–30", "text": "나는 단순히 “지시받은 대로 했다”는 역할 수행에 머무르지 않고, 목표 미달성 시 그 원인을 분석하고 무엇을 바꿀지 주도적으로 설명하며 후속 조치를 끝까지 집행한다."}, {"id": "A-2", "area": "A", "no": 2, "page": "p.25–30", "text": "나는 조직의 성과 부진을 구성원의 역량 부족이나 외부 환경 탓으로 돌리기보다, 내가 가진 사람·예산·정보·권한(Account)이 최대 역량(Ability)을 발휘하도록 지원하는 것을 나의 제1 임무로 여긴다."}, {"id": "A-3", "area": "A", "no": 3, "page": "p.31–34", "text": "나는 프로젝트나 업무에 차질이 생겼을 때 직속 부하 직원이나 협력사 탓으로 돌리지 않고, 리더로서 최종적인 책임을 온전히 떠안는다."}, {"id": "A-4", "area": "A", "no": 4, "page": "p.31–34", "text": "나는 외부나 상부의 비판과 질타로부터 구성원들을 든든하게 막아 주며, 공은 구성원에게 돌리는 ‘방패형 리더십’을 실천한다."}, {"id": "A-5", "area": "A", "no": 5, "page": "p.35–39", "text": "나는 구성원에게 업무를 지시하기 전에 이 일이 왜 중요하고 어떤 결과로 이어지는지 목적과 맥락을 명확히 공유하여 자발적인 오너십을 이끌어낸다."}, {"id": "A-6", "area": "A", "no": 6, "page": "p.35–39", "text": "나는 구성원의 업무 보고나 실수를 보았을 때 불편함을 피해 침묵하거나 모호하게 넘기지 않고, 잘된 점은 즉시 인정하고 잘못된 업무 패턴은 초기에 명쾌한 가이드라인으로 바로잡아 준다."}, {"id": "A-7", "area": "A", "no": 7, "page": "p.40–45", "text": "나는 모든 문제를 혼자 해결하는 ‘영웅주의’에 빠져 조직을 병목화하지 않고, 구성원들이 스스로 영웅이 되도록 판을 짜는 시스템 빌더의 역할을 한다."}, {"id": "A-8", "area": "A", "no": 8, "page": "p.40–45", "text": "나는 에이스 한 명의 개인기나 희생에 의존하지 않고, 팀 전체의 역량을 시스템화하여 지속 가능한 성과 구조를 구축한다."}, {"id": "A-9", "area": "A", "no": 9, "page": "p.46–51", "text": "나는 ‘말한 대로 행동한다’는 언행일치(言行一致)를 통해 구성원들로부터 진정한 신뢰를 얻고 성과 책임의 토대를 다진다."}, {"id": "A-10", "area": "A", "no": 10, "page": "p.46–51", "text": "나는 역량, 투명한 개방성, 진정한 관심, 변함없는 일관성 중 어느 하나도 ‘0’이 되지 않도록 나의 리더십 태도를 끊임없이 점검한다."}, {"id": "A-11", "area": "A", "no": 11, "page": "p.52–57", "text": "나는 아무리 업무 실력(역량)이 뛰어난 인재라도 원칙을 어기거나 꼼수·핑계로 조직 분위기를 해치는 일탈(성품 결여)은 결코 눈감아주지 않고 엄정한 기준을 적용한다."}, {"id": "A-12", "area": "A", "no": 12, "page": "p.52–57", "text": "나는 구성원 모두에게 획일적인 방식을 강요하지 않고, 각자의 ‘역량 × 성품’ 수준에 맞추어 핵심 인재에게는 완전한 권한 위임을, 성장 잠재형 인재에게는 1:1 밀착 훈련을, 불성실한 인재에게는 데이터 기반의 엄격한 목표 관리를 실행한다."}, {"id": "B-1", "area": "B", "no": 1, "page": "p.65–69", "text": "나는 말로만 가르치지 않고, 출근길 인사나 태도 등 매일 반복되는 나의 작은 행동 패턴이 조직 전체의 문화로 복제된다는 것을 인식하고 있다."}, {"id": "B-2", "area": "B", "no": 2, "page": "p.65–69", "text": "나는 리더의 사소한 말투와 표정, 일상의 대응 방식이 팀원들에게 그대로 대물림된다는 점을 명심하고 항상 언행을 조심한다."}, {"id": "B-3", "area": "B", "no": 3, "page": "p.74–78", "text": "나는 회사의 혜택이나 권리를 내세워 개인적인 이익을 챙기기보다, 조직의 장기적 성장과 구성원을 위해 나의 손실을 기꺼이 감수한다."}, {"id": "B-4", "area": "B", "no": 4, "page": "p.74–78", "text": "나는 당장의 눈앞에 있는 작은 이익이나 손실 회피에 집착하지 않고, 대의명분과 장기적 실리를 조화시키는 ‘장기적 탐욕(Long-term Greedy)’을 추구한다."}, {"id": "B-5", "area": "B", "no": 5, "page": "p.79–83", "text": "나는 일과 원칙, 성과 기준 앞에서는 지위고하를 막론하고 공정하고 엄정하게 대하되, 구성원의 고충에는 깊이 공감하고 소통한다."}, {"id": "B-6", "area": "B", "no": 6, "page": "p.79–83", "text": "나는 무작정 착하기만 한 온정주의를 경계하며, 명확한 기준의 ‘엄격함’과 구성원을 품는 ‘어짊’의 중용을 지킨다."}, {"id": "B-7", "area": "B", "no": 7, "page": "p.84–88", "text": "나는 리더의 외적 자세, 걸음걸이, 태도가 곧 조직의 기세와 직결된다는 것을 알고, 흐느적거림 없이 단정하고 당당한 품격을 유지한다."}, {"id": "B-8", "area": "B", "no": 8, "page": "p.84–88", "text": "나는 겉모습만 꾸미는 가짜 기세가 아니라, 내면의 단단한 가치관과 진정성을 바탕으로 리더다운 품행과 아우라를 드러낸다."}, {"id": "B-9", "area": "B", "no": 9, "page": "p.89–93", "text": "나는 내가 뱉은 말과 원칙을 삶 전체로 증명해 내며, ‘정직/진정성(Integrity)’을 리더십의 가장 최우선 덕목으로 삼는다."}, {"id": "B-10", "area": "B", "no": 10, "page": "p.89–93", "text": "나는 위선이나 사리사욕 없이 떳떳하게 행동하며, 구성원들이 나의 화려한 언변이 아니라 ‘말과 행동의 일치’를 보고 따르게 만든다."}, {"id": "B-11", "area": "B", "no": 11, "page": "p.94–99", "text": "나는 모두가 안 된다고 말하는 1%의 가능성 속에서도 기회를 찾고, 난관을 정면으로 돌파하는 집념과 도전 정신을 행동으로 보여준다."}, {"id": "B-12", "area": "B", "no": 12, "page": "p.94–99", "text": "나는 부정적인 기운이나 무질서의 저주파에 잠식당하지 않고, 강력한 긍정의 에너지를 발산하여 주변을 ‘되게 만드는 조직’으로 동조시킨다."}, {"id": "C-1", "area": "C", "no": 1, "page": "p.107–114", "text": "나는 회의가 조용할 때 이를 ‘무조건적인 동의’로 오인하지 않고, 불통으로 인해 구성원들이 침묵을 택한 것은 아닌지 예민하게 센싱한다."}, {"id": "C-2", "area": "C", "no": 2, "page": "p.107–114", "text": "나는 구성원이 내 의견에 반대하거나 문제를 제기할 때 반박하거나 누르지 않고, 오히려 칭찬하며 치열한 Challenge를 독려하는 소통문화를 만든다."}, {"id": "C-3", "area": "C", "no": 3, "page": "p.115–119", "text": "나는 직급이 올라갈수록 내 주장을 내세우기보다, 듣기 싫은 쓴소리와 아랫사람의 말 속에 담긴 현실을 겸손하게 경청한다."}, {"id": "C-4", "area": "C", "no": 4, "page": "p.115–119", "text": "나는 과거의 성공 경험과 확증 편향에 빠져 내 생각만이 옳다고 고집하지 않으며, 타인의 의견을 받아들이는 넓은 그릇을 유지한다."}, {"id": "C-5", "area": "C", "no": 5, "page": "p.120–124", "text": "나는 구성원의 겉으로 드러난 대답(예: “아~ 네…”)에 안주하지 않고, 표정이나 제스처 같은 비언어적 단서와 미묘한 변화를 통해 진짜 의도를 파악한다."}, {"id": "C-6", "area": "C", "no": 6, "page": "p.120–124", "text": "나는 구성원의 감정 온도를 세심하게 살피며, 말 뒤에 숨겨진 낌새와 앙금을 그냥 흘려보내지 않고 재확인하여 어루만진다."}, {"id": "C-7", "area": "C", "no": 7, "page": "p.125–129", "text": "나는 공식 회의실의 눈치 문화와 침묵을 극복하기 위해, 티타임이나 가벼운 산책 등 의도적인 비공식 소통의 장(場)을 자주 마련한다."}, {"id": "C-8", "area": "C", "no": 8, "page": "p.125–129", "text": "나는 사석에서 구성원이 무심코 던진 불평이나 푸념을 가볍게 흘려보내지 않고, 심층 질문을 통해 조직 전체가 풀어야 할 핵심 이슈(Issue Raising)로 발전시킨다."}, {"id": "C-9", "area": "C", "no": 9, "page": "p.130–135", "text": "나는 업무 지시나 정답을 강요하기보다, “이 문제의 핵심이 뭔가요?”, “어떻게 하면 좋겠어요?”와 같은 본질적 질문을 던져 상대의 사고를 돕는다."}, {"id": "C-10", "area": "C", "no": 10, "page": "p.130–135", "text": "나는 단순한 팩트 확인이나 겉치레식 질문에 갇히지 않고, 구성원 스스로 해답을 궁리하게 만드는 ‘좋은 질문 설계자’의 역할을 수행한다."}, {"id": "C-11", "area": "C", "no": 11, "page": "p.136–141", "text": "나는 갈등이 두려워 불편한 진실을 덮어두거나 무기력한 타성에 젖어 있는 상태를 경계하며, 건전한 과업 갈등(Task Conflict)을 적극적으로 유도한다."}, {"id": "C-12", "area": "C", "no": 12, "page": "p.136–141", "text": "나는 부서 간의 치열한 대립과 충돌을 파괴적인 감정 싸움이 아닌, 고질적인 공정 문제를 해결하고 혁신을 완성하는 ‘성장의 씨앗’으로 관리한다."}, {"id": "D-1", "area": "D", "no": 1, "page": "p.149–154", "text": "나는 당장 눈앞에 벌어진 현상이나 껍데기 같은 이슈에 흔들리지 않고, 사건의 배경과 맥락을 입체적으로 파악하여 진짜 문제를 정의한다."}, {"id": "D-2", "area": "D", "no": 2, "page": "p.149–154", "text": "나는 과거의 타성이나 주관적 느낌에 의존하지 않고, 냉철한 데이터와 본질적 팩트를 바탕으로 의사결정의 방향을 설정한다."}, {"id": "D-3", "area": "D", "no": 3, "page": "p.165–168", "text": "나는 찬반이 팽팽하고 정답이 보이지 않는 불확실한 딜레마 상황에서도 결정을 지연시키지 않고 적시에 명확한 결단을 내린다."}, {"id": "D-4", "area": "D", "no": 4, "page": "p.165–168", "text": "나는 사방을 어지럽히는 비본질적인 옵션과 미련의 싹을 단호하게 베어내고, 조직이 집중해야 할 단 하나의 핵심 대안만 남긴다."}, {"id": "D-5", "area": "D", "no": 5, "page": "p.155–159", "text": "나는 문제가 발생했을 때 과거의 책임 공방이나 원인 분석에 매몰되지 않고, “당장 풀어야 할 본질이 무엇인가”라는 “So What?”의 질문으로 실행 대안을 이끌어낸다."}, {"id": "D-6", "area": "D", "no": 6, "page": "p.155–159", "text": "나는 독단적인 결정에 갇히지 않고, 다양한 이해관계자의 관점(다면적 사고)과 다각도의 대안을 치열하게 수렴하여 결정을 보완한다."}, {"id": "D-7", "area": "D", "no": 7, "page": "p.160–164", "text": "나는 당장의 비용 절감이나 일시적 위기 모면에 급급해 지엽적인 결정을 내리지 않고, 조직의 미래와 본질을 바라보는 방향으로 Risk Taking 결단을 내린다."}, {"id": "D-8", "area": "D", "no": 8, "page": "p.160–164", "text": "나는 해결 기미가 보이지 않는 불확실한 상황 속에서도 긍정적인 미래를 상상하고 가설을 설정하여, 뚝심 있게 판을 바꾸는 결정을 밀고 나간다."}, {"id": "D-9", "area": "D", "no": 9, "page": "p.169–173", "text": "나는 당장의 실리나 사정을 이유로 구성원과의 약속이나 원칙을 저버리지 않으며, 대의명분과 정당성이 확보된 결정을 내린다."}, {"id": "D-10", "area": "D", "no": 10, "page": "p.169–173", "text": "나는 누구나 납득할 수 있는 상식적인 합리성과, 타인과의 비교에서 오는 상대적 박탈감을 예방하는 공정성의 잣대로 의사결정을 완성한다."}, {"id": "D-11", "area": "D", "no": 11, "page": "p.174–180", "text": "나는 모든 정보를 100% 모으려 시간을 지체하지 않고, 70%의 정보가 확보되면 과감하게 결단하고 실행 속도를 높인다."}, {"id": "D-12", "area": "D", "no": 12, "page": "p.174–180", "text": "나는 되돌릴 수 없는 중대한 결정(Type 1)에는 심사숙고하되, 가역적 결정(Type 2)은 빠르게 위임·실험하며, 치열한 사고로 다져진 통찰과 직관으로 최종 결단을 내린다."}, {"id": "E1-1", "area": "E1", "no": 1, "page": "p.189–193", "text": "나는 업무를 위임할 때 ‘어떻게(How)’와 세부 과업을 일일이 지시하기보다, ‘왜(Why)’와 ‘명확한 목표(Goal)’를 제시하여 주도적 해결자로 만든다."}, {"id": "E1-2", "area": "E1", "no": 2, "page": "p.189–193", "text": "나는 단순한 기능적 역할 분담(Delegation)에 머무르지 않고, 구성원에게 힘(Power)과 신뢰(Trust)를 나누어 주체성과 내면적 의지를 확립시킨다."}, {"id": "E1-3", "area": "E1", "no": 3, "page": "p.194–199", "text": "나는 모든 구성원에게 일률적인 방식을 적용하지 않고, 각자의 의지(Will)와 역량(Skill) 좌표에 맞춰 위임의 범위를 다르게 디자인한다."}, {"id": "E1-4", "area": "E1", "no": 4, "page": "p.194–199", "text": "나는 역량과 의지가 부족한 직원에게 무조건 권한만 던져주는 방치나, 에이스의 손발을 묶는 마이크로매니징을 철저히 경계한다."}, {"id": "E1-5", "area": "E1", "no": 5, "page": "p.200–204", "text": "나는 귀찮거나 하기 싫은 일을 부하 직원에게 슬그머니 떠넘기거나, 구체적인 가이드와 자원 지원 없이 방치하지 않는다."}, {"id": "E1-6", "area": "E1", "no": 6, "page": "p.200–204", "text": "나는 위임한 업무에 대해 의미와 가치를 명확히 설명하고, 의사결정 권한과 기대 수준을 합의한 뒤 적절히 지원하되 실행의 자율성을 보장한다."}, {"id": "E1-7", "area": "E1", "no": 7, "page": "p.205–210", "text": "나는 업무의 목적과 의미(동기)를 느끼게 하고, 명확한 판단 기준(인지)을 제공하며, 실패를 품어주는 심리적 안전감(정서) 위에서 실질적인 권한(행동)을 쥐여준다."}, {"id": "E1-8", "area": "E1", "no": 8, "page": "p.205–210", "text": "나는 “시키는 대로 해라”, “네 생각은 필요 없다”는 식의 발언으로 구성원의 의욕과 주도성을 꺾지 않고 내적 동력을 일깨운다."}, {"id": "E1-9", "area": "E1", "no": 9, "page": "p.211–216", "text": "나는 “저 사람이면 잘할 것이다”라는 확고한 믿음과 높은 기대를 표명하며, 내가 믿는 크기만큼 상대가 성과를 낼 수 있도록 격려한다."}, {"id": "E1-10", "area": "E1", "no": 10, "page": "p.211–216", "text": "나는 믿고 맡긴다는 핑계로 이상 징후를 방치하지 않으며, 어디서 일이 꼬였는지 살피고 제약사항을 해소해 주는 상시 모니터링과 지원을 병행한다."}, {"id": "E1-11", "area": "E1", "no": 11, "page": "p.217–221", "text": "나는 구성원들이 리더의 시각과 책임의 무게를 체감할 수 있도록 가시적인 성과를 낼 수 있는 중요 프로젝트나 무대를 적극적으로 마련해 준다."}, {"id": "E1-12", "area": "E1", "no": 12, "page": "p.217–221", "text": "나는 사람을 키우는 과정에서 발생하는 우여곡절과 갈등 속에서도, 오직 ‘이 사람을 반드시 리더로 성장시키겠다’는 순수한 열정과 진정성을 지킨다."}, {"id": "E2-1", "area": "E2", "no": 1, "page": "p.229–234", "text": "나는 리더의 진짜 과업이 단순한 일의 성과를 넘어, 구성원을 아래로 누르는 무능과 수동성의 중력을 덜어내고 더 높은 차원으로 끌어 올리는 ‘Elevation’에 있다고 확신한다."}, {"id": "E2-2", "area": "E2", "no": 2, "page": "p.229–234", "text": "나는 단기적 실적 달성에만 집착하지 않고, ‘리더십 ABCDE’를 통해 구성원의식·역량·인격을 한 단계 도약시키는 인재 육성을 최우선 가치로 둔다."}, {"id": "E2-3", "area": "E2", "no": 3, "page": "p.229–234", "text": "나는 구성원이 자기 발밑의 업무만 보지 않고 조직 전체의 가치 사슬과 시장의 변화를 꿰뚫어 보는 ‘시야의 고도화’를 갖추도록 이끈다."}, {"id": "E2-4", "area": "E2", "no": 4, "page": "p.229–234", "text": "나는 구성원에게 지시만 기다리는 수동적 태도에서 벗어나, 무거운 책임과 권한의 무대(위상의 고위화)를 의도적으로 부여해 주도적 리더로 성장시킨다."}, {"id": "E2-5", "area": "E2", "no": 5, "page": "p.229–234", "text": "나는 구성원이 “내 몫이 어디까지인가”를 따지는 수동적 피고용인에 머물지 않고, 사업의 목적과 리더의 역할을 고뇌하는 ‘의식의 고양화’를 이루도록 돕는다."}, {"id": "E2-6", "area": "E2", "no": 6, "page": "p.229–234", "text": "나는 지시와 통제에 익숙한 구성원들이 스스로 한계를 깨부수고 기업가이자 리더의 눈으로 세상을 바라보도록 의식의 차원을 승화시킨다."}, {"id": "E2-7", "area": "E2", "no": 7, "page": "p.235–239", "text": "나는 구성원의 모든 어려움을 대신 해결해 주며 성장의 기회를 빼앗지 않고, 스스로 고통스러운 성장 과정을 거쳐, 날 수 있도록 기다리고 믿어준다."}, {"id": "E2-8", "area": "E2", "no": 8, "page": "p.235–239", "text": "나는 겉모습만 흉내 내는 모방을 넘어, ‘리더십 ABCDE’의 원리를 이해하고 자신만의 방식으로 발전시키는 ‘내재화(Internalization)’의 과정을 밟도록 모범을 보인다."}, {"id": "E2-9", "area": "E2", "no": 9, "page": "p.240–243", "text": "나는 혼자서 모든 것을 해결하는 ‘용맹한 개인(항우)’에 머물지 않고, 수많은 리더들을 육성해 내는 유방과 같은 인재 복제 시스템을 가동한다."}, {"id": "E2-10", "area": "E2", "no": 10, "page": "p.240–243", "text": "나는 리더의 능력이 내 칼날의 날카로움이 아니라, 내가 만들어낸 또 다른 훌륭한 리더들의 총합으로 증명된다는 것을 깊이 인식하고 있다."}, {"id": "E2-11", "area": "E2", "no": 11, "page": "p.244–247", "text": "나는 당장의 칭찬이나 눈앞의 공로에 연연하지 않고, 묵묵히 도토리를 심는 마음으로 조직 내에 ‘리더십 ABCDE’라는 단단한 시스템을 구축한다."}, {"id": "E2-12", "area": "E2", "no": 12, "page": "p.244–247", "text": "나는 내가 무대를 내려간 뒤에도 내가 추구했던 가치와 또 다른 리더들이 살아 숨 쉬는 지속 가능한 ‘리더십 레거시(Legacy)’를 남기기 위해 헌신한다."}];
+var CORE=["A-1", "A-4", "A-9", "B-1", "B-5", "B-9", "C-1", "C-5", "C-9", "D-1", "D-5", "D-9", "E1-1", "E1-5", "E1-9", "E2-1", "E2-5", "E2-9"];
+var COVER_URI="data:image/webp;base64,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";
+
+var AMAP={}, QMAP={};
+AREAS.forEach(function(a){ AMAP[a.id]=a; });
+QUESTIONS.forEach(function(q){ QMAP[q.id]=q; });
+var OPTIONS=[[1,'전혀 아니다'],[2,'대체로 아니다'],[3,'보통이다'],[4,'대체로 그렇다'],[5,'매우 그렇다']];
+var app=document.getElementById('app');
+var S={screen:'home',mode:'core',idx:0,list:[],answers:{},timer:null,confirmRestart:false,res:null};
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function fmt(s){
+  if(s===null||s===undefined) return '–';
+  var r=Math.round(s*10)/10;
+  return (r%1===0)? String(r) : r.toFixed(1);
+}
+function today(){
+  var d=new Date();
+  return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
+}
+
+/* ── 저장 ───────────────────────────────────────────── */
+function k(id){ return 'ans_'+id; }
+function loadAnswers(){
+  var a={};
+  try{
+    for(var i=0;i<localStorage.length;i++){
+      var key=localStorage.key(i);
+      if(key&&key.indexOf('ans_')===0){
+        var v=parseInt(localStorage.getItem(key),10);
+        if(v>=1&&v<=5) a[key.slice(4)]=v;
+      }
+    }
+  }catch(e){}
+  return a;
+}
+function saveAnswer(id,v){ S.answers[id]=v; try{ localStorage.setItem(k(id),String(v)); }catch(e){} }
+function dropAnswers(list){
+  list.forEach(function(id){ delete S.answers[id]; try{ localStorage.removeItem(k(id)); }catch(e){} });
+}
+function getMeta(key){ try{ return localStorage.getItem(key); }catch(e){ return null; } }
+function setMeta(key,val){ try{ localStorage.setItem(key,String(val)); }catch(e){} }
+
+function listFor(mode){ return mode==='core'? CORE.slice() : QUESTIONS.map(function(q){ return q.id; }); }
+function doneCount(list){ var n=0; list.forEach(function(id){ if(S.answers[id]) n++; }); return n; }
+function isComplete(mode){ var l=listFor(mode); return doneCount(l)===l.length; }
+
+/* ── 화면 ───────────────────────────────────────────── */
+function render(){
+  if(S.screen==='home') renderHome();
+  else if(S.screen==='quiz') renderQuiz();
+  else renderResult();
+  window.scrollTo(0,0);
+}
+
+function hexSvg(){
+  return '<svg class="hexmark" viewBox="-55 -30 350 288" aria-hidden="true">'
+   +'<circle class="fw-ring" cx="120" cy="120" r="82"/>'
+   +'<line class="fw-spoke" x1="120" y1="76" x2="120" y2="59"/>'
+   +'<line class="fw-spoke" x1="78" y1="106" x2="62" y2="101"/>'
+   +'<line class="fw-spoke" x1="94" y1="156" x2="84" y2="169"/>'
+   +'<line class="fw-spoke" x1="146" y1="156" x2="156" y2="169"/>'
+   +'<line class="fw-spoke" x1="162" y1="106" x2="178" y2="101"/>'
+   +'<circle class="fw-core" cx="120" cy="120" r="44"/>'
+   +'<circle class="fw-core-in" cx="120" cy="120" r="39"/>'
+   +'<text class="fw-core-t" x="120" y="118" text-anchor="middle">Elevation</text>'
+   +'<text class="fw-core-ko" x="120" y="135" text-anchor="middle">인재격상</text>'
+   +'<circle class="fw-node" cx="120" cy="38" r="21"/><circle class="fw-node-in" cx="120" cy="38" r="18"/>'
+   +'<text class="fw-node-t" x="120" y="45" text-anchor="middle">A</text>'
+   +'<circle class="fw-node" cx="42" cy="95" r="21"/><circle class="fw-node-in" cx="42" cy="95" r="18"/>'
+   +'<text class="fw-node-t" x="42" y="102" text-anchor="middle">B</text>'
+   +'<circle class="fw-node" cx="72" cy="186" r="21"/><circle class="fw-node-in" cx="72" cy="186" r="18"/>'
+   +'<text class="fw-node-t" x="72" y="193" text-anchor="middle">C</text>'
+   +'<circle class="fw-node" cx="168" cy="186" r="21"/><circle class="fw-node-in" cx="168" cy="186" r="18"/>'
+   +'<text class="fw-node-t" x="168" y="193" text-anchor="middle">D</text>'
+   +'<circle class="fw-node" cx="198" cy="95" r="21"/><circle class="fw-node-in" cx="198" cy="95" r="18"/>'
+   +'<text class="fw-node-t" x="198" y="102" text-anchor="middle">E</text>'
+   +'<text class="fw-lbl" x="120" y="-4" text-anchor="middle">Accountability</text>'
+   +'<text class="fw-ko" x="120" y="10" text-anchor="middle">성과 책임</text>'
+   +'<text class="fw-lbl" x="10" y="53" text-anchor="middle">Behavior</text>'
+   +'<text class="fw-ko" x="10" y="66" text-anchor="middle">행동·품격</text>'
+   +'<text class="fw-lbl" x="42" y="224" text-anchor="middle">Communication</text>'
+   +'<text class="fw-ko" x="42" y="237" text-anchor="middle">소통</text>'
+   +'<text class="fw-lbl" x="198" y="224" text-anchor="middle">Decision Making</text>'
+   +'<text class="fw-ko" x="198" y="237" text-anchor="middle">의사결정</text>'
+   +'<text class="fw-lbl" x="230" y="53" text-anchor="middle">Empowerment</text>'
+   +'<text class="fw-ko" x="230" y="66" text-anchor="middle">권한위임</text>'
+   +'</svg>';
+}
+
+function modeCard(mode,no,title,count,desc,time){
+  var l=listFor(mode), done=doneCount(l);
+  var meta = done===0 ? time+' · '+l.length+'문항'
+           : (done===l.length ? '완료 · 결과 다시 보기' : time+' · '+done+'/'+l.length+' 이어서 하기');
+  return '<button class="mode" data-act="mode" data-mode="'+mode+'">'
+   +'<span class="no">'+no+'</span>'
+   +'<span class="bd">'
+   +'<span class="t">'+title+'<span class="n">'+count+'</span></span>'
+   +'<span class="d">'+desc+'</span>'
+   +'<span class="m">'+meta+'</span>'
+   +'</span><span class="go">→</span></button>';
+}
+
+function renderHome(){
+  var html='<div class="wrap screen home">';
+  html+='<header class="masthead"><span><b>QPS브레인</b></span><span>리더십 ABCDE</span></header><div class="dbl"></div>';
+  html+='<section class="hero">';
+  html+='<div class="hero-head"><div class="hero-title">';
+  html+='<p class="eyebrow">조직을 움직이는 리더의 5가지 필수 역량</p>';
+  html+='<h1 class="display">『리더십 ABCDE』자가진단</h1>';
+  html+='</div><img class="hero-cover" src="'+COVER_URI+'" alt="리더십 ABCDE 책 표지"></div>';
+  html+='<div class="hero-rule"><span>리더십 6대 역량 체크</span></div>';
+  html+='<p class="hero-lead">책 1~6장의 리더십 여섯 영역을 자가진단 하고, 나의 리더십 강점, 약점, 개선점 등 결과를 바로 보여 드립니다.</p>';
+  html+='</section>';
+
+  html+='<div class="home-top">';
+  html+='<div class="home-fw">'+hexSvg()+'</div>';
+  html+='<div class="home-side"><div class="modes">';
+  html+=modeCard('core','01','⚡ 3분 핵심 진단','18문항','영역별 대표 3문항으로 윤곽만 빠르게','약 3분');
+  html+=modeCard('full','02','📖 책 전체 정밀 진단','72문항','여섯 영역 × 12문항, 책의 자가진단 전체','약 10분');
+  html+='</div>';
+
+  var lastMode=getMeta('last_mode'), lastAt=getMeta('last_at');
+  if(lastMode&&lastAt&&isComplete(lastMode)){
+    var lr=computeResult(lastMode);
+    html+='<button class="last" data-act="lastresult"><span class="sn">'+lr.total+'</span>'
+     +'<span class="tx">지난 진단 · '+lastAt+'<br>'+(lastMode==='core'?'핵심 18문항':'정밀 72문항')+' 결과 보기</span>'
+     +'<span class="ar">→</span></button>';
+  }
+  html+='</div></div>';
+
+  html+='<div class="idx sample-wrap"><p class="idx-h">진단 결과 사례 · 이렇게 나와요</p>';
+  html+='<div class="sample-card">';
+  html+='<div class="sample-radar">'+radarSvg([8.7,7.3,8.0,5.3,7.3,6.0])+'</div>';
+  html+='<div class="sample-body">';
+  html+='<div class="sample-head"><div><span class="sample-score">71</span><span class="sample-unit"> / 100</span></div>';
+  html+='<span class="sample-badge">예시 · 단단한 리더십</span></div>';
+  html+='<div class="sample-points">';
+  html+='<div class="sp-item"><span class="sp-tag">강점</span><span><b>A 성과 책임(8.7) · C 소통(8.0)</b> — 공은 구성원에게 돌리는 방패형 리더십과 회의실 침묵을 읽는 경청이 강점이에요.</span></div>';
+  html+='<div class="sp-item"><span class="sp-tag low">약점</span><span><b>D 의사결정(5.3) · E2 인재격상(6.0)</b> — 완벽한 정보를 기다리다 결정이 늦어지거나, 바쁠 때 직접 해결해 주기 쉬워요.</span></div>';
+  html+='<div class="sp-item"><span class="sp-tag act">개선점</span><span>이번 주엔 되돌릴 수 있는 결정은 70% 정보에서 먼저 실행하고, 구성원이 막힌 일 하나는 질문으로 끝까지 완주하도록 도와 보세요.</span></div>';
+  html+='</div></div></div></div>';
+
+  html+='<div class="foot">이 진단은 《리더십 ABCDE》(캡틴 초이·최동규 지음, QPS브레인) 1~6장의 자가진단 문항을 그대로 담았습니다.<br>'
+   +'<a href="https://linktr.ee/qpsbrain">도서·채널 링크 모음 → linktr.ee/qpsbrain</a>'
+   +'<div class="cp">© 2026 최동규 · QPS브레인</div></div>';
+  html+='</div>';
+  app.innerHTML=html;
+}
+
+function segsHtml(){
+  var curArea=QMAP[S.list[S.idx]].area, out='<div class="segs">';
+  AREAS.forEach(function(a){
+    var ids=S.list.filter(function(id){ return QMAP[id].area===a.id; });
+    var done=ids.filter(function(id){ return S.answers[id]; }).length;
+    var pct=ids.length? Math.round(done/ids.length*100):0;
+    out+='<span class="seg'+(a.id===curArea?' cur':'')+'" data-area="'+a.id+'"><i style="width:'+pct+'%"></i></span>';
+  });
+  return out+'</div>';
+}
+
+function renderQuiz(){
+  var qid=S.list[S.idx], q=QMAP[qid], a=AMAP[q.area], total=S.list.length;
+  var areaIds=S.list.filter(function(id){ return QMAP[id].area===a.id; });
+  var pos=areaIds.indexOf(qid)+1, areaTotal=areaIds.length;
+  var html='<div class="wrap screen">';
+  html+='<div class="q-top"><button class="q-x" data-act="home" aria-label="그만두기">✕</button>'
+   +'<div class="q-ch"><b>'+a.ch+' · '+a.name+'</b>'+a.en+'</div>'
+   +'<div class="q-count">'+(S.idx+1)+'<i> / '+total+'</i></div></div>';
+  html+=segsHtml();
+  html+='<div class="q-card">';
+  html+='<div class="q-meta"><span class="q-area">'+a.letter+' · '+a.name+'</span><span>'+q.page+' · '+pos+'/'+areaTotal+'</span></div>';
+  html+='<p class="q-text">'+esc(q.text)+'</p>';
+  html+='<div class="opts">';
+  OPTIONS.forEach(function(o){
+    var sel=(S.answers[qid]===o[0])?' sel':'';
+    html+='<button class="opt'+sel+'" data-act="opt" data-v="'+o[0]+'"><span class="k">'+o[0]+'</span><span class="l">'+o[1]+'</span></button>';
+  });
+  html+='</div></div>';
+  var answered=!!S.answers[qid], isLast=(S.idx===total-1);
+  html+='<div class="q-nav"><button class="btn" data-act="prev">'+(S.idx===0?'나가기':'이전')+'</button>'
+   +'<button class="btn pri" data-act="next"'+(answered?'':' disabled')+'>'+(isLast?'결과 보기':'다음')+'</button></div>';
+  html+='<p class="q-hint">답을 고르면 다음 문항으로 넘어갑니다.</p>';
+  html+='</div>';
+  app.innerHTML=html;
+}
+
+/* ── 채점 ───────────────────────────────────────────── */
+function computeResult(mode){
+  var list=listFor(mode);
+  var scored=AREAS.map(function(a){
+    var ids=list.filter(function(id){ return QMAP[id].area===a.id; });
+    var vals=ids.map(function(id){ return S.answers[id]; }).filter(function(v){ return v>=1; });
+    var mean=vals.length? vals.reduce(function(x,y){ return x+y; },0)/vals.length : null;
+    return {area:a, score:(mean===null? null : Math.round(mean*20)/10), n:vals.length};
+  });
+  var got=scored.filter(function(s){ return s.score!==null; });
+  var sum=got.reduce(function(x,s){ return x+s.score; },0);
+  var mean=got.length? sum/got.length : 0;
+  var total=got.length? Math.round(mean*10) : 0;
+  var sd=got.length? Math.sqrt(got.reduce(function(x,s){ return x+Math.pow(s.score-mean,2); },0)/got.length) : 0;
+  var sorted=got.slice().sort(function(x,y){ return y.score-x.score; });
+  var top=sorted.slice(0,2);
+  var low=sorted.slice(-2).reverse();
+  var hi=sorted[0], lo=sorted[sorted.length-1];
+  var allVals=list.map(function(id){ return S.answers[id]; }).filter(function(v){ return v>=1; });
+  var flat=false;
+  if(allVals.length>=6){
+    var mn=Math.min.apply(null,allVals), mx=Math.max.apply(null,allVals);
+    flat=(mx-mn)===0;
+  }
+  return {mode:mode, at:today(), scored:scored, total:total, sd:sd, top:top, low:low,
+          grade:gradeOf(total), balance:balanceOf(sd,hi,lo), flat:flat};
+}
+
+function gradeOf(t){
+  if(t>=85) return {t:'탁월한 리더십', d:'여섯 영역이 고르게 살아 있습니다. 리더십이 개인의 재능이 아니라 습관으로 작동하고 있습니다.'};
+  if(t>=70) return {t:'단단한 리더십', d:'대체로 갖춰져 있습니다. 가장 낮은 한 영역이 다음 성장의 지렛대입니다.'};
+  if(t>=55) return {t:'성장하는 리더십', d:'강점은 분명하고, 보완할 곳은 아직 습관이 되지 않아 고칠 여지가 큽니다.'};
+  if(t>=40) return {t:'기초를 다지는 단계', d:'의식하고 연습하면 6개월 안에 크게 달라질 수 있는 지점입니다.'};
+  return {t:'첫 걸음', d:'낮은 점수는 능력의 문제가 아니라 아직 연습하지 않았다는 신호입니다. 한 영역부터 시작하세요.'};
+}
+
+function balanceOf(sd,hi,lo){
+  var gap=Math.round((hi.score-lo.score)*10)/10;
+  if(sd<=0.8) return {label:'매우 균형', text:'여섯 영역이 고르게 서 있습니다. 강점이 약점을 덮어 주는 구조라, 하나를 크게 올리기보다 전체를 한 칸 끌어올리는 편이 효율적입니다.'};
+  if(sd<=1.5) return {label:'균형에 가까움', text:'가장 높은 '+hi.area.name+'('+fmt(hi.score)+')과 가장 낮은 '+lo.area.name+'('+fmt(lo.score)+')의 차이가 '+gap+'점입니다. 지금은 균형이 잡혀 있지만, 결정적인 순간에 '+lo.area.name+'이 병목이 될 수 있습니다.'};
+  if(sd<=2.5) return {label:'한쪽으로 기울어짐', text:'가장 높은 '+hi.area.name+'('+fmt(hi.score)+')과 가장 낮은 '+lo.area.name+'('+fmt(lo.score)+')의 차이가 '+gap+'점입니다. '+hi.area.name+'에 기대어 성과를 내고 있지만, '+lo.area.name+'이 받쳐 주지 않으면 그 성과가 오래가지 않습니다.'};
+  return {label:'크게 기울어짐', text:'리더십이 '+hi.area.name+' 쪽에 크게 기울어 있습니다. 가장 낮은 '+lo.area.name+'('+fmt(lo.score)+')을 1점 올리는 것이 다른 영역을 2점 올리는 것보다 큰 변화를 만듭니다.'};
+}
+
+function bandOf(area,score){
+  var b=area.bands;
+  for(var i=0;i<b.length;i++){ if(score>=b[i].min) return b[i]; }
+  return b[b.length-1];
+}
+
+/* ── 결과 화면 ───────────────────────────────────────── */
+function ptOn(cx,r,i){
+  var rad=(-90+i*60)*Math.PI/180;
+  return {x:cx+r*Math.cos(rad), y:cx+r*Math.sin(rad)};
+}
+
+function radarSvg(vals){
+  var W=420,C=210,R=116,rings=[3,5,8,10],g='';
+  rings.forEach(function(v){
+    g+='<circle class="rg" cx="'+C+'" cy="'+C+'" r="'+(R*v/10).toFixed(1)+'"/>';
+  });
+  for(var i=0;i<6;i++){
+    var p=ptOn(C,R,i);
+    g+='<line class="sp" x1="'+C+'" y1="'+C+'" x2="'+p.x.toFixed(1)+'" y2="'+p.y.toFixed(1)+'"/>';
+  }
+  var pts=vals.map(function(v,i){ return ptOn(C, R*Math.max(0,Math.min(10,v))/10, i); });
+  g+='<polygon class="poly" points="'+pts.map(function(p){ return p.x.toFixed(1)+','+p.y.toFixed(1); }).join(' ')+'"/>';
+  pts.forEach(function(p){ g+='<circle class="dot" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="4.2"/>'; });
+  rings.forEach(function(v){
+    g+='<text class="rl" x="'+(C-9)+'" y="'+(C-R*v/10+11).toFixed(1)+'" text-anchor="end">'+v+'</text>';
+  });
+  AREAS.forEach(function(a,i){
+    var p=ptOn(C,R+22,i), anchor='middle', dy=0;
+    if(i===1||i===2){ anchor='start'; }
+    else if(i===4||i===5){ anchor='end'; }
+    if(i===0){ dy=-14; }
+    else if(i===3){ dy=10; }
+    else if(i===1||i===5){ dy=-4; }
+    else if(i===2||i===4){ dy=4; }
+    g+='<text class="ax-l" x="'+p.x.toFixed(1)+'" y="'+(p.y+dy).toFixed(1)+'" text-anchor="'+anchor+'">'+a.letter+'<tspan class="ax-s2" dx="4">'+fmt(vals[i])+'</tspan></text>';
+    g+='<text class="ax-n" x="'+p.x.toFixed(1)+'" y="'+(p.y+dy+16).toFixed(1)+'" text-anchor="'+anchor+'">'+a.name+'</text>';
+  });
+  return '<svg class="radar" viewBox="0 0 420 420" role="img" aria-label="여섯 영역 방사형 차트">'+g+'</svg>';
+}
+
+function radarCard(r){
+  var vals=r.scored.map(function(s){ return s.score||0; });
+  return '<div class="radar-card">'+radarSvg(vals)
+   +'<p class="radar-cap">10점 만점 환산 · 눈금 3 · 5 · 8 · 10</p></div>';
+}
+
+function rowsHtml(r){
+  var out='<div class="rows">';
+  r.scored.forEach(function(s){
+    var w=s.score===null? 0 : s.score*10;
+    out+='<div class="row"><span class="l">'+s.area.letter+'</span>'
+     +'<div><div class="nm">'+s.area.name+'</div><div class="bar"><i style="width:'+w+'%"></i></div></div>'
+     +'<span class="v">'+fmt(s.score)+'</span></div>';
+  });
+  return out+'</div>';
+}
+
+function pickQExample(areaKey, wantHigh){
+  var best=null;
+  S.list.forEach(function(id){
+    var q=QMAP[id];
+    if(q.area!==areaKey) return;
+    var v=S.answers[id];
+    if(!v) return;
+    if(!best || (wantHigh ? v>best.v : v<best.v)) best={q:q, v:v};
+  });
+  return best;
+}
+
+function strengthSection(items){
+  var out='<div class="sec-h"><h2>1. 나의 강점 TOP 2</h2><span>가장 잘하고 있는 두 영역</span></div>';
+  items.forEach(function(s,i){
+    var b=bandOf(s.area,s.score), ex=pickQExample(s.area.key,true);
+    out+='<div class="top-card">'
+     +'<div class="tc-h"><span class="tc-r">강점 '+(i+1)+'</span><span class="tc-s">'+fmt(s.score)+' / 10</span></div>'
+     +'<p class="tc-t">'+s.area.letter+' · '+s.area.name+'<span class="band">'+b.title+'</span></p>'
+     +'<p class="tc-b">'+b.text+'</p>'
+     +'<div class="tc-sub"><b>책 속 핵심 원리</b>'+s.area.def+'</div>'
+     +(ex?'<div class="tc-ex"><b>높게 답한 문항 ('+ex.v+'점)</b>“'+ex.q.text+'”</div>':'')
+     +'<p class="tc-ref">《리더십 ABCDE》 '+s.area.ch+' '+s.area.pages+'</p>'
+     +'</div>';
+  });
+  return out;
+}
+
+function weaknessSection(items){
+  var out='<div class="sec-h"><h2>2. 나의 약점 TOP 2</h2><span>현재 가장 취약하거나 병목이 되기 쉬운 영역</span></div>';
+  items.forEach(function(s,i){
+    var b=bandOf(s.area,s.score), ex=pickQExample(s.area.key,false);
+    out+='<div class="top-card">'
+     +'<div class="tc-h"><span class="tc-r low">약점 '+(i+1)+'</span><span class="tc-s low">'+fmt(s.score)+' / 10</span></div>'
+     +'<p class="tc-t">'+s.area.letter+' · '+s.area.name+'<span class="band">'+b.title+'</span></p>'
+     +'<p class="tc-b">'+b.text+'</p>'
+     +(ex?'<div class="tc-ex low"><b>가장 낮게 답한 문항 ('+ex.v+'점)</b>“'+ex.q.text+'”</div>':'')
+     +'<div class="tc-sub"><b>스스로 던져볼 질문 · '+s.area.askPage+'</b>“'+s.area.ask+'”</div>'
+     +'<p class="tc-ref">《리더십 ABCDE》 '+s.area.ch+' '+s.area.pages+' · 자가진단 '+s.area.quizPage+'</p>'
+     +'</div>';
+  });
+  return out;
+}
+
+function improveSection(r){
+  var out='<div class="sec-h"><h2>3. 개선점 &amp; 이번 주 실행 가이드</h2><span>약점을 보완하고 강점을 연결하는 구체적 처방</span></div>';
+  r.low.forEach(function(s,i){
+    var b=bandOf(s.area,s.score);
+    out+='<div class="top-card imp-card">'
+     +'<div class="tc-h"><span class="tc-r act">개선 과제 '+(i+1)+'</span><span class="tc-s act">'+s.area.letter+' · '+s.area.name+' ('+fmt(s.score)+')</span></div>'
+     +'<div class="tc-a"><b>이번 주 실천 액션</b>'+b.action+'</div>'
+     +'<div class="tc-read"><b>책에서 바로 찾아 읽을 곳 · '+s.area.pages+'</b><ul>'
+     +s.area.read.map(function(x){ return '<li><em>'+x[0]+'</em><span>'+x[1]+'</span></li>'; }).join('')
+     +'</ul></div></div>';
+  });
+  var top0=r.top[0], tb=bandOf(top0.area,top0.score);
+  out+='<div class="top-card imp-card">'
+   +'<div class="tc-h"><span class="tc-r">강점 확장</span><span class="tc-s">'+top0.area.letter+' · '+top0.area.name+' ('+fmt(top0.score)+')</span></div>'
+   +'<div class="tc-a"><b>강점을 한 단계 더 키우는 법</b>'+tb.action+'</div>'
+   +'</div>';
+  return out;
+}
+
+function accHtml(r){
+  var out='';
+  r.scored.forEach(function(s){
+    var a=s.area, b=bandOf(a,s.score);
+    out+='<details class="acc"><summary><span class="l">'+a.letter+'</span><span>'+a.name+'</span>'
+     +'<span class="v">'+fmt(s.score)+'</span><span class="plus">+</span></summary>'
+     +'<div class="acc-body">'
+     +'<h4>책의 정의</h4><p>'+a.def+'</p>'
+     +'<h4>지금 해석</h4><p><strong>'+b.title+'</strong> '+b.text+'</p>'
+     +'<h4>성찰 질문 · '+a.askPage+'</h4><p class="q">“'+a.ask+'”</p>'
+     +'<h4>이어 읽을 곳 · '+a.pages+'</h4><ul>'
+     +a.read.map(function(x){ return '<li><em>'+x[0]+'</em><span>'+x[1]+'</span></li>'; }).join('')
+     +'</ul></div></details>';
+  });
+  return out;
+}
+
+function actionsHtml(r){
+  var out='<div class="actions">';
+  out+='<button class="wide" data-act="card">결과 카드 이미지로 저장 (PNG)</button>';
+  if(S.mode==='core') out+='<button class="wide ghost" data-act="tosfull">📖 72문항 정밀 진단으로 더 정확히</button>';
+  out+='<button class="wide ghost'+(S.confirmRestart?' warn':'')+'" data-act="restart">'
+   +(S.confirmRestart?'한 번 더 누르면 기록이 지워집니다':'다시 진단하기')+'</button>';
+  out+='<a class="wide ghost" href="https://linktr.ee/qpsbrain">《리더십 ABCDE》 더 알아보기 →</a>';
+  out+='</div>';
+  out+='<button class="textlink" data-act="home">처음 화면으로</button>';
+  var note=(S.mode==='core')
+    ? '핵심 진단은 영역별 대표 3문항으로 계산합니다. 72문항 정밀 진단과 점수가 다를 수 있습니다.'
+    : '책 1~6장 자가진단 72문항 전체를 반영했습니다.';
+  out+='<div class="fine">'+note
+   +'<br>영역 점수는 5점 척도를 10점 만점으로, 종합 점수는 여섯 영역 평균을 100점 만점으로 환산했습니다. 균형도는 영역 점수의 표준편차로 봅니다.'
+   +'<br>이 진단은 스스로를 점검하는 도구이며, 타인에 대한 평가나 인사 자료가 아닙니다.'
+   +(r.flat?'<br><br>응답이 한 값에 몰려 있습니다. 스스로에게 조금 더 엄정하게 답하면 진단이 더 정확해집니다.':'')
+   +'</div>';
+  return out;
+}
+
+function renderResult(){
+  var r=S.res||computeResult(S.mode); S.res=r;
+  var g=r.grade;
+  var html='<div class="wrap screen result">';
+  html+='<header class="masthead"><span><b>QPS브레인</b></span><span>리더십 ABCDE</span></header><div class="dbl"></div>';
+  html+='<div class="res-grid"><div class="res-left">';
+  html+='<div class="res"><div class="res-top"><span class="stamp">진단 결과 · '+r.at+'</span>'
+   +'<span class="chip">'+(S.mode==='core'?'핵심 18문항':'정밀 72문항')+'</span></div>';
+  html+='<div class="score-hero"><span class="score-num">'+r.total+'</span><span class="score-unit">/ 100</span></div>';
+  html+='<p class="grade">'+g.t+'</p><p class="grade-sub">'+g.d+'</p></div>';
+  html+=radarCard(r);
+  html+=rowsHtml(r);
+  html+='</div><div class="res-right">';
+  html+='<div class="balance"><div class="bh"><span class="k">균형도</span><span class="v">'+r.balance.label+'</span></div>'
+   +'<p class="bt">'+r.balance.text+'</p></div>';
+  html+=strengthSection(r.top);
+  html+=weaknessSection(r.low);
+  html+=improveSection(r);
+  html+='<div class="sec-h"><h2>여섯 영역 자세히</h2><span>책의 정의 · 성찰 질문 · 이어 읽을 곳</span></div>';
+  html+=accHtml(r);
+  html+=actionsHtml(r);
+  html+='</div></div></div>';
+  app.innerHTML=html;
+}
+
+/* ── 동작 ───────────────────────────────────────────── */
+function start(mode){
+  S.mode=mode; S.list=listFor(mode); S.confirmRestart=false;
+  if(doneCount(S.list)===S.list.length){ S.res=computeResult(mode); S.screen='result'; render(); return; }
+  var i=0;
+  while(i<S.list.length && S.answers[S.list[i]]) i++;
+  S.idx=Math.min(i,S.list.length-1);
+  S.screen='quiz'; render();
+}
+
+function advance(){
+  if(S.idx<S.list.length-1){ S.idx++; render(); }
+  else finish();
+}
+
+function finish(){
+  setMeta('last_mode',S.mode); setMeta('last_at',today());
+  S.res=computeResult(S.mode); S.screen='result'; render();
+}
+
+function pick(v){
+  var qid=S.list[S.idx];
+  saveAnswer(qid,v);
+  var opts=app.querySelectorAll('.opt');
+  for(var i=0;i<opts.length;i++){
+    var b=opts[i];
+    if(parseInt(b.getAttribute('data-v'),10)===v) b.classList.add('sel');
+    else b.classList.remove('sel');
+  }
+  var nb=app.querySelector('[data-act="next"]');
+  if(nb) nb.removeAttribute('disabled');
+  var a=QMAP[qid].area;
+  var ids=S.list.filter(function(id){ return QMAP[id].area===a; });
+  var done=ids.filter(function(id){ return S.answers[id]; }).length;
+  var seg=app.querySelector('.seg[data-area="'+a+'"] i');
+  if(seg) seg.style.width=Math.round(done/ids.length*100)+'%';
+  if(S.timer) clearTimeout(S.timer);
+  S.timer=setTimeout(function(){ S.timer=null; advance(); },240);
+}
+
+function handleRestart(){
+  if(!S.confirmRestart){
+    S.confirmRestart=true;
+    if(S.screen==='result') renderResult();
+    setTimeout(function(){
+      if(S.confirmRestart){ S.confirmRestart=false; if(S.screen==='result') renderResult(); }
+    },3500);
+    return;
+  }
+  S.confirmRestart=false;
+  dropAnswers(listFor(S.mode));
+  if(S.mode==='full'){ setMeta('last_mode',''); setMeta('last_at',''); }
+  start(S.mode);
+}
+
+/* ── 결과 카드 PNG ──────────────────────────────────── */
+function cpt(cx,cy,r,i){
+  var rad=(-90+i*60)*Math.PI/180;
+  return {x:cx+r*Math.cos(rad), y:cy+r*Math.sin(rad)};
+}
+
+function drawCard(r){
+  var W=1080,H=1620,pad=72;
+  var c=document.createElement('canvas'); c.width=W; c.height=H;
+  var x=c.getContext('2d');
+  var paper='#F5EFE2', ink='#1A1916', ink2='#57534A', ink3='#8C867A', blue='#0032A1', rule='#D8CEB9', dot='#CFC5AE';
+  x.fillStyle=paper; x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(0,50,161,0.20)'; x.lineWidth=2; x.strokeRect(pad*0.5,pad*0.5,W-pad,H-pad);
+
+  x.textBaseline='alphabetic'; x.textAlign='left';
+  x.fillStyle=ink3; x.font='600 22px Pretendard, sans-serif';
+  x.fillText('QPS브레인 · 리더십 ABCDE 자가진단',pad,120);
+  x.textAlign='right'; x.fillText(r.at,W-pad,120); x.textAlign='left';
+  x.strokeStyle=rule; x.lineWidth=2; x.beginPath(); x.moveTo(pad,150); x.lineTo(W-pad,150); x.stroke();
+
+  x.fillStyle=ink; x.font='800 62px Hahmlet, serif';
+  x.fillText('나의 리더십 6각',pad,252);
+  x.fillStyle=ink2; x.font='400 24px Pretendard, sans-serif';
+  x.fillText((r.mode==='core'?'핵심 진단 18문항':'정밀 진단 72문항')+' · 여섯 영역 · 10점 만점',pad,294);
+
+  x.fillStyle=blue; x.font='700 150px Hahmlet, serif';
+  x.fillText(String(r.total),pad-6,452);
+  var wn=x.measureText(String(r.total)).width;
+  x.fillStyle=ink3; x.font='400 32px Pretendard, sans-serif';
+  x.fillText('/ 100',pad+wn+16,452);
+  x.fillStyle=ink2; x.font='600 24px Pretendard, sans-serif';
+  x.fillText('종합 점수',pad+2,496);
+
+  x.textAlign='right';
+  x.fillStyle=ink; x.font='700 34px Hahmlet, serif';
+  x.fillText(r.grade.t,W-pad,404);
+  x.fillStyle=ink2; x.font='400 22px Pretendard, sans-serif';
+  x.fillText('균형도 · '+r.balance.label,W-pad,444);
+  x.textAlign='left';
+
+  var cx=W/2, cy=812, R=196;
+  var rings=[3,5,8,10];
+  x.strokeStyle=dot; x.lineWidth=1.6;
+  rings.forEach(function(v){ x.beginPath(); x.arc(cx,cy,R*v/10,0,Math.PI*2); x.stroke(); });
+  for(var i=0;i<6;i++){
+    var sp=cpt(cx,cy,R,i);
+    x.beginPath(); x.moveTo(cx,cy); x.lineTo(sp.x,sp.y); x.stroke();
+  }
+  var vals=r.scored.map(function(s){ return s.score||0; });
+  var pts=vals.map(function(v,i){ return cpt(cx,cy,R*Math.max(0,Math.min(10,v))/10,i); });
+  x.beginPath();
+  pts.forEach(function(p,i){ if(i) x.lineTo(p.x,p.y); else x.moveTo(p.x,p.y); });
+  x.closePath();
+  x.fillStyle='rgba(0,50,161,0.12)'; x.fill();
+  x.strokeStyle=blue; x.lineWidth=3.4; x.lineJoin='round'; x.stroke();
+  pts.forEach(function(p){
+    x.beginPath(); x.arc(p.x,p.y,8,0,Math.PI*2);
+    x.fillStyle=paper; x.fill(); x.strokeStyle=blue; x.lineWidth=3.4; x.stroke();
+  });
+  rings.forEach(function(v){
+    var ry=cy-R*v/10+13;
+    x.font='400 20px \"Bodoni Moda\", serif'; x.textAlign='left'; x.textBaseline='alphabetic';
+    x.lineWidth=6; x.strokeStyle=paper; x.strokeText(String(v),cx+9,ry);
+    x.fillStyle=ink3; x.fillText(String(v),cx+9,ry);
+  });
+
+  AREAS.forEach(function(a,i){
+    var p=cpt(cx,cy,R+42,i), dx=Math.cos((-90+i*60)*Math.PI/180);
+    var anchor=(Math.abs(dx)<0.2)?'middle':(dx>0?'start':'end');
+    var dy=0;
+    if(i===0) dy=-16; if(i===3) dy=20;
+    x.textAlign=anchor;
+    var sv=fmt(vals[i]);
+    x.font='700 32px \"Bodoni Moda\", serif'; var lw=x.measureText(a.letter).width;
+    x.font='600 26px Hahmlet, serif'; var sw=x.measureText(sv).width;
+    var gap=11, start;
+    if(anchor==='start'){ start=p.x; }
+    else if(anchor==='end'){ start=p.x-(lw+gap+sw); }
+    else { start=p.x-(lw+gap+sw)/2; }
+    x.textAlign='left';
+    x.fillStyle=blue; x.font='700 32px \"Bodoni Moda\", serif';
+    x.fillText(a.letter,start,p.y+dy);
+    x.fillStyle=ink3; x.font='600 26px Hahmlet, serif';
+    x.fillText(sv,start+lw+gap,p.y+dy);
+    x.textAlign=anchor;
+    x.fillStyle=ink2; x.font='400 26px Pretendard, sans-serif';
+    x.fillText(a.name,p.x,p.y+dy+34);
+  });
+
+  var gy=1178, colW=(W-pad*2)/2, rowH=82;
+  r.scored.forEach(function(s,i){
+    var col=i%2, row=Math.floor(i/2);
+    var gx=pad+col*colW, y=gy+row*rowH, valX=gx+colW-58;
+    x.textAlign='left';
+    x.fillStyle=blue; x.font='600 26px \"Bodoni Moda\", serif';
+    x.fillText(s.area.letter,gx,y);
+    x.fillStyle=ink2; x.font='600 25px Pretendard, sans-serif';
+    x.fillText(s.area.name,gx+58,y);
+    var nw=x.measureText(s.area.name).width;
+    x.save();
+    x.strokeStyle=dot; x.lineWidth=2; x.setLineDash([2,7]);
+    x.beginPath(); x.moveTo(gx+58+nw+16,y-9); x.lineTo(valX-16,y-9); x.stroke();
+    x.restore();
+    x.textAlign='right';
+    x.fillStyle=ink; x.font='400 30px \"Bodoni Moda\", serif';
+    x.fillText(fmt(s.score),valX,y);
+  });
+
+  x.textAlign='left';
+  x.strokeStyle=rule; x.lineWidth=2; x.beginPath(); x.moveTo(pad,1450); x.lineTo(W-pad,1450); x.stroke();
+  x.fillStyle=ink3; x.font='400 21px Pretendard, sans-serif';
+  x.fillText('강점 · '+r.top.map(function(s){ return s.area.name+' '+fmt(s.score); }).join('   /   '),pad,1492);
+  x.fillText('보완 · '+r.low.map(function(s){ return s.area.name+' '+fmt(s.score); }).join('   /   '),pad,1530);
+  x.fillStyle=blue; x.font='600 21px Pretendard, sans-serif';
+  x.fillText('linktr.ee/qpsbrain',pad,1580);
+  x.textAlign='right';
+  x.fillStyle=ink3; x.font='400 20px Pretendard, sans-serif';
+  x.fillText('© 2026 최동규 · QPS브레인',W-pad,1580);
+
+  return c;
+}
+
+function toast(msg){
+  var el=document.querySelector('.toast');
+  if(!el){ el=document.createElement('div'); el.className='toast'; document.body.appendChild(el); }
+  el.textContent=msg;
+  requestAnimationFrame(function(){ el.classList.add('on'); });
+  clearTimeout(el._t);
+  el._t=setTimeout(function(){ el.classList.remove('on'); },3200);
+}
+
+function saveCard(){
+  var r=S.res||computeResult(S.mode);
+  try{
+    var c=drawCard(r);
+    var url=c.toDataURL('image/png');
+    var a=document.createElement('a');
+    a.href=url;
+    a.download='리더십ABCDE_자가진단_'+r.at.replace(/\./g,'')+'.png';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ if(a.parentNode) a.parentNode.removeChild(a); },6000);
+    toast('결과 카드를 만들었습니다. 저장 창이 열립니다.');
+  }catch(e){
+    toast('이미지를 만들지 못했습니다. 화면을 캡처해 주세요.');
+  }
+}
+
+/* ── 이벤트 ─────────────────────────────────────────── */
+document.addEventListener('click',function(e){
+  var t=e.target;
+  while(t && t!==document && !(t.getAttribute && t.getAttribute('data-act'))) t=t.parentNode;
+  if(!t || t===document || !t.getAttribute) return;
+  var act=t.getAttribute('data-act');
+  if(S.timer && act!=='opt'){ clearTimeout(S.timer); S.timer=null; }
+  if(act==='mode'){ start(t.getAttribute('data-mode')); }
+  else if(act==='opt'){ pick(parseInt(t.getAttribute('data-v'),10)); }
+  else if(act==='next'){ if(S.answers[S.list[S.idx]]) advance(); }
+  else if(act==='prev'){ if(S.idx===0){ S.screen='home'; render(); } else { S.idx--; render(); } }
+  else if(act==='home'){ S.screen='home'; S.confirmRestart=false; render(); }
+  else if(act==='lastresult'){ S.mode=getMeta('last_mode')||'core'; S.res=computeResult(S.mode); S.screen='result'; render(); }
+  else if(act==='restart'){ handleRestart(); }
+  else if(act==='tosfull'){ start('full'); }
+  else if(act==='card'){ saveCard(); }
+},false);
+
+S.answers=loadAnswers();
+render();
+
+})();
+</script>
+</body>
+</html>
