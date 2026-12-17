@@ -166,6 +166,22 @@ a{color:var(--blue);text-decoration:none}
 .btn.pri[disabled]{background:var(--rule-2);border-color:var(--rule-2);color:var(--ink-3);opacity:1}
 .q-hint{font-size:11px;color:var(--ink-3);text-align:center;padding-bottom:8px}
 
+/* ── 직책 선택 */
+.role-card{margin-top:26px;background:var(--card);border:1px solid var(--rule-2);border-radius:18px;padding:24px 18px 20px;box-shadow:var(--sh)}
+.role-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.role-step{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--blue)}
+.role-q{font-family:'Hahmlet',serif;font-size:23px;font-weight:800;line-height:1.45;letter-spacing:-.015em;margin:16px 0 8px;word-break:keep-all}
+.role-sub{font-size:14.5px;color:var(--ink-2);line-height:1.65;word-break:keep-all}
+.role-opts{display:grid;gap:9px;margin-top:18px}
+.role-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--rule);border-radius:12px;padding:15px;background:var(--paper-2);transition:background .14s,border-color .14s,transform .14s}
+.role-opt:active{transform:scale(.99);border-color:var(--blue);background:var(--tint)}
+.role-opt .rk{width:26px;height:26px;flex:none;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;font-family:'Bodoni Moda',serif;font-size:12.5px;color:var(--ink-3)}
+.role-opt .rl{font-size:16.5px;font-weight:600;color:var(--ink)}
+.role-opt .ra{margin-left:auto;color:var(--blue);font-size:15px}
+.role-skip{display:block;width:100%;margin-top:14px;padding:14px;border:1px dashed var(--rule);border-radius:12px;font-size:14.5px;font-weight:600;color:var(--ink-2);text-align:center}
+.role-skip:active{background:var(--tint);border-color:var(--blue)}
+.role-note{margin-top:14px;font-size:11.5px;color:var(--ink-3);text-align:center;line-height:1.6;word-break:keep-all}
+
 /* ── 결과 */
 .res{padding-top:20px}
 .wrap.result{max-width:1040px}
@@ -269,6 +285,9 @@ details[open].acc summary .plus{color:var(--blue)}
   .opt{padding:11px 12px}
   .opt .l{font-size:13.5px}
   .hero-lead{font-size:14px}
+  .role-q{font-size:19.5px}
+  .role-opt{padding:13px 12px}
+  .role-opt .rl{font-size:15px}
 }
 </style>
 </head>
@@ -286,8 +305,10 @@ var AMAP={}, QMAP={};
 AREAS.forEach(function(a){ AMAP[a.id]=a; });
 QUESTIONS.forEach(function(q){ QMAP[q.id]=q; });
 var OPTIONS=[[1,'전혀 아니다'],[2,'대체로 아니다'],[3,'보통이다'],[4,'대체로 그렇다'],[5,'매우 그렇다']];
+var SHEET_URL='https://script.google.com/macros/s/AKfycbyON4248cmjnDo8VuCGJn_o2sgkoLTUe4ruHMvPa_2ghRGl8ReZvORF2sD-a3sP5GOL/exec';
+var ROLE_OPTS=['팀장 / 파트장','임원 / 본부장','대표 / 경영자','실무자 / 팀원','기타'];
 var app=document.getElementById('app');
-var S={screen:'home',mode:'core',idx:0,list:[],answers:{},timer:null,confirmRestart:false,res:null};
+var S={screen:'home',mode:'core',idx:0,list:[],answers:{},timer:null,confirmRestart:false,res:null,submitted:false};
 
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function fmt(s){
@@ -330,6 +351,7 @@ function isComplete(mode){ var l=listFor(mode); return doneCount(l)===l.length; 
 function render(){
   if(S.screen==='home') renderHome();
   else if(S.screen==='quiz') renderQuiz();
+  else if(S.screen==='role') renderRole();
   else renderResult();
   window.scrollTo(0,0);
 }
@@ -464,6 +486,27 @@ function renderQuiz(){
    +'<button class="btn pri" data-act="next"'+(answered?'':' disabled')+'>'+(isLast?'결과 보기':'다음')+'</button></div>';
   html+='<p class="q-hint">답을 고르면 다음 문항으로 넘어갑니다.</p>';
   html+='</div>';
+  app.innerHTML=html;
+}
+
+/* ── 직책 선택 (마지막 문항 → 결과 사이 한 단계) ──── */
+function renderRole(){
+  var html='<div class="wrap screen role-screen">';
+  html+='<header class="masthead"><span><b>QPS브레인</b></span><span>리더십 ABCDE</span></header><div class="dbl"></div>';
+  html+='<div class="role-card">';
+  html+='<div class="role-top"><span class="role-step">진단 완료 · 마지막 한 가지</span>'
+   +'<span class="chip">'+(S.mode==='core'?'3분 핵심 18문항':'전체 72문항')+'</span></div>';
+  html+='<h2 class="role-q">결과를 확인하기 전,<br>현재 직책을 알려주실래요?</h2>';
+  html+='<p class="role-sub">통계 참고용 · 선택 사항이에요. 고르시면 바로 결과 화면으로 넘어갑니다.</p>';
+  html+='<div class="role-opts">';
+  ROLE_OPTS.forEach(function(r,i){
+    html+='<button class="role-opt" data-act="role" data-role="'+esc(r)+'">'
+     +'<span class="rk">'+(i+1)+'</span><span class="rl">'+esc(r)+'</span><span class="ra">→</span></button>';
+  });
+  html+='</div>';
+  html+='<button class="role-skip" data-act="role" data-role="미선택">건너뛰고 바로 결과 보기 →</button>';
+  html+='<p class="role-note">직책과 영역별 점수만 익명으로 집계되며, 이름 같은 개인 정보는 보내지 않습니다.</p>';
+  html+='</div></div>';
   app.innerHTML=html;
 }
 
@@ -696,7 +739,7 @@ function renderResult(){
 
 /* ── 동작 ───────────────────────────────────────────── */
 function start(mode){
-  S.mode=mode; S.list=listFor(mode); S.confirmRestart=false;
+  S.mode=mode; S.list=listFor(mode); S.confirmRestart=false; S.submitted=false;
   if(doneCount(S.list)===S.list.length){ S.res=computeResult(mode); S.screen='result'; render(); return; }
   var i=0;
   while(i<S.list.length && S.answers[S.list[i]]) i++;
@@ -710,8 +753,47 @@ function advance(){
 }
 
 function finish(){
+  S.res=computeResult(S.mode);
+  S.screen='role';
+  render();
+}
+
+/* ── 직책 선택 · 구글 시트 누적 ─────────────────────── */
+function scoreMap(r){
+  var out={A:0,B:0,C:0,D:0,E1:0,E2:0};
+  r.scored.forEach(function(s){
+    if(Object.prototype.hasOwnProperty.call(out,s.area.id)) out[s.area.id]=Math.round((s.score||0)*10)/10;
+  });
+  return out;
+}
+
+function resultSig(){
+  var l=listFor(S.mode);
+  return S.mode+'|'+l.map(function(id){ return S.answers[id]||0; }).join(',');
+}
+
+function submitResult(role){
+  try{
+    var r=S.res||computeResult(S.mode);
+    var sig=resultSig();
+    if(getMeta('sent_sig')===sig) return false; /* 같은 결과는 한 번만 보낸다 */
+    setMeta('sent_sig',sig);
+    var sc=scoreMap(r);
+    var payload={mode:(S.mode==='core'?'3분 핵심 18문항':'전체 72문항'), role:role||'미선택', total:r.total, A:sc.A, B:sc.B, C:sc.C, D:sc.D, E1:sc.E1, E2:sc.E2};
+    if(typeof fetch!=='function') return false;
+    /* CORS 프리플라이트를 피하려고 text/plain + no-cors로 보낸다. 실패해도 결과 화면은 그대로 보인다. */
+    fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)}).catch(function(){});
+    return true;
+  }catch(e){ return false; }
+}
+
+function chooseRole(role){
+  if(S.submitted) return;
+  S.submitted=true;
   setMeta('last_mode',S.mode); setMeta('last_at',today());
-  S.res=computeResult(S.mode); S.screen='result'; render();
+  submitResult(role);
+  S.screen='result';
+  render();
 }
 
 function pick(v){
@@ -745,6 +827,7 @@ function handleRestart(){
   }
   S.confirmRestart=false;
   dropAnswers(listFor(S.mode));
+  setMeta('sent_sig','');
   if(S.mode==='full'){ setMeta('last_mode',''); setMeta('last_at',''); }
   start(S.mode);
 }
@@ -905,6 +988,7 @@ document.addEventListener('click',function(e){
   var act=t.getAttribute('data-act');
   if(S.timer && act!=='opt'){ clearTimeout(S.timer); S.timer=null; }
   if(act==='mode'){ start(t.getAttribute('data-mode')); }
+  else if(act==='role'){ chooseRole(t.getAttribute('data-role')); }
   else if(act==='opt'){ pick(parseInt(t.getAttribute('data-v'),10)); }
   else if(act==='next'){ if(S.answers[S.list[S.idx]]) advance(); }
   else if(act==='prev'){ if(S.idx===0){ S.screen='home'; render(); } else { S.idx--; render(); } }
