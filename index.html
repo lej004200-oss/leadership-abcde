@@ -265,7 +265,8 @@ details[open].acc summary .plus{color:var(--blue)}
 .wide.ghost{background:transparent;border-color:var(--rule);color:var(--ink-2);font-weight:600}
 .wide.warn{background:var(--seal);border-color:var(--seal);color:#fff}
 .fine{margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);font-size:11px;color:var(--ink-3);line-height:1.8}
-.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,20px);width:max-content;background:var(--ink);color:var(--paper);font-size:12.5px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:40;max-width:86vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,20px);width:max-content;background:var(--ink);color:var(--paper);font-size:12.5px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:40;max-width:86vw;text-align:center}
+.toast.tq{bottom:calc(172px + env(safe-area-inset-bottom))}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 /* ── 미응답 안내 시트 */
 .mm{position:fixed;top:0;left:0;right:0;bottom:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(15,17,21,.46);padding:16px 14px calc(16px + env(safe-area-inset-bottom))}
@@ -1084,6 +1085,7 @@ function drawCard(r){
 function toast(msg){
   var el=document.querySelector('.toast');
   if(!el){ el=document.createElement('div'); el.className='toast'; document.body.appendChild(el); }
+  el.classList.toggle('tq',S.screen==='quiz'&&!!document.querySelector('.q-nav'));
   el.textContent=msg;
   requestAnimationFrame(function(){ el.classList.add('on'); });
   clearTimeout(el._t);
