@@ -1163,7 +1163,7 @@ function drawReport(r){
       x.fillStyle=blue; x.font='600 27px Hahmlet, serif';
       x.fillText(fmt(s.score),box.x+62+x.measureText(s.area.name).width+14,y);
       x.fillStyle=ink3; x.font='400 22px Pretendard, sans-serif';
-      x.fillText(b.title.length>26? b.title.slice(0,25)+'…' : b.title,box.x,y+30);
+      x.fillText(b.title.length>30? b.title.slice(0,29)+'…' : b.title,box.x,y+30);
     });
   });
 
