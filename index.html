@@ -185,6 +185,7 @@ a{color:var(--blue);text-decoration:none}
 .wrap.result{max-width:1040px}
 .res-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .chip{font-size:10.5px;letter-spacing:.1em;color:var(--ink-3);border:1px solid var(--rule);border-radius:999px;padding:3px 9px}
+.chip.role{color:var(--ink-2);letter-spacing:.02em;border-color:var(--rule);background:var(--paper-2)}
 .stamp{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;letter-spacing:.16em;font-weight:700;color:var(--seal);border:1px solid var(--seal);border-radius:3px;padding:4px 8px;transform:rotate(-1.2deg)}
 .score-hero{display:flex;align-items:flex-end;gap:12px;margin:16px 0 4px}
 .score-num{font-family:'Hahmlet',serif;font-weight:700;font-size:clamp(66px,20vw,92px);line-height:.82;color:var(--blue);letter-spacing:-.03em}
@@ -245,15 +246,38 @@ details[open].acc summary .plus{color:var(--blue)}
 .acc-body .q{font-family:'Hahmlet',serif;font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:2px}
 .acc-body li{display:flex;gap:8px;padding:4px 0;font-size:12px;border-bottom:1px dotted var(--rule-2)}
 .acc-body li em{font-family:'Bodoni Moda',serif;font-style:normal;color:var(--ink-3);width:56px;flex:none}
-.actions{display:grid;gap:9px;margin-top:24px}
+.actions{display:grid;gap:9px;margin-top:10px}
+.save-h{margin-top:26px}
+.save-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.save-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;padding:12px 8px;border:1px solid var(--rule);border-radius:13px;background:var(--card);box-shadow:var(--sh);transition:transform .14s,border-color .14s,background .14s}
+.save-btn .sb-t{font-size:14.5px;font-weight:700;color:var(--ink)}
+.save-btn .sb-s{font-size:11px;font-weight:600;letter-spacing:.03em;color:var(--ink-3)}
+.save-btn:active{transform:scale(.985);border-color:var(--blue);background:var(--tint)}
+.act-note{margin-top:1px;font-size:11.5px;line-height:1.6;color:var(--ink-3);text-align:center;word-break:keep-all}
 .wide{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:15px;border-radius:13px;font-size:14.5px;font-weight:700;border:1px solid var(--blue);background:var(--blue);color:var(--on-blue)}
 .wide.ghost{background:transparent;border-color:var(--rule);color:var(--ink-2);font-weight:600}
 .wide.warn{background:var(--seal);border-color:var(--seal);color:#fff}
 .fine{margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);font-size:11px;color:var(--ink-3);line-height:1.8}
 .toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--paper);font-size:12.5px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:9;max-width:86vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+/* ── 복사 시트 (클립보드가 막힌 환경) */
+.cs{position:fixed;top:0;left:0;right:0;bottom:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(15,17,21,.42);padding:16px 14px calc(16px + env(safe-area-inset-bottom))}
+.cs.on{display:flex}
+.cs-box{width:100%;max-width:520px;max-height:86vh;overflow:auto;background:var(--card);border:1px solid var(--rule-2);border-radius:16px;padding:18px 16px 16px;box-shadow:0 18px 42px -22px rgba(0,0,0,.55)}
+.cs-h{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.5;margin-bottom:10px;word-break:keep-all}
+.cs-t{max-height:46vh;overflow:auto;border:1px solid var(--rule);border-radius:10px;background:var(--paper-2);color:var(--ink);font-size:13px;line-height:1.7;padding:11px 12px;margin-bottom:12px;white-space:pre-wrap;word-break:break-word;-webkit-user-select:text;user-select:text}
 .textlink{display:block;width:100%;text-align:center;margin-top:14px;font-size:12.5px;color:var(--ink-3);text-decoration:underline;text-underline-offset:3px}
 .tc-t .band{display:block;font-family:'Pretendard',sans-serif;font-size:12.5px;font-weight:400;color:var(--ink-3);margin-top:3px;line-height:1.45}
+
+/* ── 인쇄 */
+@media print{
+  body{background:#fff;background-image:none}
+  .masthead,.dbl,.actions,.save-h,.textlink,.fine,.toast,.q-nav,.modes,.last,.sample-wrap,.foot{display:none !important}
+  .wrap,.wrap.result{max-width:none;padding:0}
+  .res-grid{display:block}
+  .res-left{position:static}
+  .top-card,.balance,.radar-card,.res{box-shadow:none;border-color:#DDE3EB}
+}
 
 /* ── 넓은 화면 */
 @media (min-width:900px){
@@ -304,9 +328,10 @@ AREAS.forEach(function(a){ AMAP[a.id]=a; });
 QUESTIONS.forEach(function(q){ QMAP[q.id]=q; });
 var OPTIONS=[[1,'전혀 아니다'],[2,'대체로 아니다'],[3,'보통이다'],[4,'대체로 그렇다'],[5,'매우 그렇다']];
 var SHEET_URL='https://script.google.com/macros/s/AKfycbyON4248cmjnDo8VuCGJn_o2sgkoLTUe4ruHMvPa_2ghRGl8ReZvORF2sD-a3sP5GOL/exec';
+var SHARE_URL='https://lej004200-oss.github.io/leadership-abcde/';
 var ROLE_OPTS=['팀장 / 파트장','임원 / 본부장','대표 / 경영자','실무자 / 팀원','기타'];
 var app=document.getElementById('app');
-var S={screen:'home',mode:'core',idx:0,list:[],answers:{},timer:null,confirmRestart:false,res:null,submitted:false};
+var S={screen:'home',mode:'core',idx:0,list:[],answers:{},timer:null,confirmRestart:false,res:null,submitted:false,role:''};
 
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function fmt(s){
@@ -431,7 +456,7 @@ function renderHome(){
   html+='</div></div>';
 
   html+='<div class="idx sample-wrap"><p class="idx-h">진단 결과 사례 · 이렇게 나와요</p>';
-  html+='<p class="sample-note" style="margin:0 2px 12px;font-size:14px;color:var(--ink-2);line-height:1.6;word-break:keep-all">진단이 끝나면 6각 방사형 차트, 책 속 실천 가이드가 바로 나오고 결과 카드 PNG 이미지 저장도 돼요.</p>';
+  html+='<p class="sample-note" style="margin:0 2px 12px;font-size:14px;color:var(--ink-2);line-height:1.6;word-break:keep-all">진단이 끝나면 6각 방사형 차트, 책 속 실천 가이드가 바로 나오고 결과 카드 PNG·PDF 저장과 공유도 돼요.</p>';
   html+='<div class="sample-card">';
   html+='<div class="sample-radar">'+radarSvg([8.7,7.3,8.0,5.3,7.3,6.0])+'</div>';
   html+='<div class="sample-body">';
@@ -532,7 +557,7 @@ function computeResult(mode){
     var mn=Math.min.apply(null,allVals), mx=Math.max.apply(null,allVals);
     flat=(mx-mn)===0;
   }
-  return {mode:mode, at:today(), scored:scored, total:total, sd:sd, top:top, low:low,
+  return {mode:mode, at:today(), role:(getMeta('role_'+mode)||''), scored:scored, total:total, sd:sd, top:top, low:low,
           grade:gradeOf(total), balance:balanceOf(sd,hi,lo), flat:flat};
 }
 
@@ -691,8 +716,14 @@ function accHtml(r){
 }
 
 function actionsHtml(r){
-  var out='<div class="actions">';
-  out+='<button class="wide" data-act="card">결과 카드 이미지로 저장 (PNG)</button>';
+  var out='<div class="sec-h save-h"><h2>결과 저장 · 공유</h2><span>이미지 · PDF · 링크</span></div>';
+  out+='<div class="actions">';
+  out+='<div class="save-row">';
+  out+='<button class="save-btn" data-act="card"><span class="sb-t">이미지 저장</span><span class="sb-s">PNG · 결과 카드</span></button>';
+  out+='<button class="save-btn" data-act="pdf"><span class="sb-t">PDF 저장</span><span class="sb-s">A4 1장 · 인쇄용</span></button>';
+  out+='</div>';
+  out+='<button class="wide" data-act="share">공유하기</button>';
+  out+='<p class="act-note">공유는 진단 요약과 자가진단 링크를 함께 보냅니다. 공유 창을 지원하지 않는 환경에서는 링크가 복사됩니다.</p>';
   if(S.mode==='core') out+='<button class="wide ghost" data-act="tosfull">📖 72문항 정밀 진단으로 더 정확히</button>';
   out+='<button class="wide ghost'+(S.confirmRestart?' warn':'')+'" data-act="restart">'
    +(S.confirmRestart?'한 번 더 누르면 기록이 지워집니다':'다시 진단하기')+'</button>';
@@ -717,7 +748,8 @@ function renderResult(){
   html+='<header class="masthead"><span><b>QPS브레인</b></span><span>리더십 ABCDE</span></header><div class="dbl"></div>';
   html+='<div class="res-grid"><div class="res-left">';
   html+='<div class="res"><div class="res-top"><span class="stamp">진단 결과 · '+r.at+'</span>'
-   +'<span class="chip">'+(S.mode==='core'?'핵심 18문항':'정밀 72문항')+'</span></div>';
+   +'<span class="chip">'+(S.mode==='core'?'핵심 18문항':'정밀 72문항')+'</span>'
+   +(r.role?'<span class="chip role">'+esc(r.role)+'</span>':'')+'</div>';
   html+='<div class="score-hero"><span class="score-num">'+r.total+'</span><span class="score-unit">/ 100</span></div>';
   html+='<p class="grade">'+g.t+'</p><p class="grade-sub">'+g.d+'</p></div>';
   html+=radarCard(r);
@@ -789,7 +821,9 @@ function chooseRole(role){
   if(S.submitted) return;
   S.submitted=true;
   setMeta('last_mode',S.mode); setMeta('last_at',today());
+  setMeta('role_'+S.mode, (role&&role!=='미선택')? role : '');
   submitResult(role);
+  S.res=computeResult(S.mode);
   S.screen='result';
   render();
 }
@@ -836,8 +870,26 @@ function cpt(cx,cy,r,i){
   return {x:cx+r*Math.cos(rad), y:cy+r*Math.sin(rad)};
 }
 
+function wrapLines(ctx,text,maxW){
+  var words=String(text||'').split(' '), lines=[], cur='';
+  for(var i=0;i<words.length;i++){
+    var t=cur? cur+' '+words[i] : words[i];
+    if(cur && ctx.measureText(t).width>maxW){ lines.push(cur); cur=words[i]; }
+    else cur=t;
+  }
+  if(cur) lines.push(cur);
+  return lines;
+}
+
+function drawWrap(ctx,text,x,y,maxW,lh,max){
+  var ls=wrapLines(ctx,text,maxW);
+  if(max && ls.length>max) ls=ls.slice(0,max);
+  for(var i=0;i<ls.length;i++) ctx.fillText(ls[i],x,y+i*lh);
+  return ls.length;
+}
+
 function drawCard(r){
-  var W=1080,H=1620,pad=72;
+  var W=1080,H=1710,pad=72;
   var c=document.createElement('canvas'); c.width=W; c.height=H;
   var x=c.getContext('2d');
   var paper='#FFFFFF', ink='#12161C', ink2='#4B5563', ink3='#6B7583', blue='#0032A1', rule='#E2E7EE', dot='#DCE2EA';
@@ -856,7 +908,8 @@ function drawCard(r){
   x.fillStyle=ink; x.font='800 62px Hahmlet, serif';
   x.fillText('나의 리더십 6각',pad,252);
   x.fillStyle=ink2; x.font='400 24px Pretendard, sans-serif';
-  x.fillText((r.mode==='core'?'핵심 진단 18문항':'정밀 진단 72문항')+' · 여섯 영역 · 10점 만점',pad,294);
+  x.fillText((r.mode==='core'?'핵심 진단 18문항':'정밀 진단 72문항')
+    +(r.role?' · '+r.role:'')+' · 여섯 영역 · 10점 만점',pad,294);
 
   x.fillStyle=blue; x.font='700 150px Hahmlet, serif';
   x.fillText(String(r.total),pad-6,452);
@@ -873,7 +926,7 @@ function drawCard(r){
   x.fillText('균형도 · '+r.balance.label,W-pad,444);
   x.textAlign='left';
 
-  var cx=W/2, cy=812, R=196;
+  var cx=W/2, cy=785, R=182;
   var rings=[3,5,8,10];
   x.strokeStyle=dot; x.lineWidth=1.6;
   rings.forEach(function(v){ x.beginPath(); x.arc(cx,cy,R*v/10,0,Math.PI*2); x.stroke(); });
@@ -891,12 +944,6 @@ function drawCard(r){
   pts.forEach(function(p){
     x.beginPath(); x.arc(p.x,p.y,8,0,Math.PI*2);
     x.fillStyle=paper; x.fill(); x.strokeStyle=blue; x.lineWidth=3.4; x.stroke();
-  });
-  rings.forEach(function(v){
-    var ry=cy-R*v/10+13;
-    x.font='400 20px \"Bodoni Moda\", serif'; x.textAlign='left'; x.textBaseline='alphabetic';
-    x.lineWidth=6; x.strokeStyle=paper; x.strokeText(String(v),cx+9,ry);
-    x.fillStyle=ink3; x.fillText(String(v),cx+9,ry);
   });
 
   AREAS.forEach(function(a,i){
@@ -922,7 +969,7 @@ function drawCard(r){
     x.fillText(a.name,p.x,p.y+dy+34);
   });
 
-  var gy=1178, colW=(W-pad*2)/2, rowH=82;
+  var gy=1120, colW=(W-pad*2)/2, rowH=76;
   r.scored.forEach(function(s,i){
     var col=i%2, row=Math.floor(i/2);
     var gx=pad+col*colW, y=gy+row*rowH, valX=gx+colW-58;
@@ -942,15 +989,23 @@ function drawCard(r){
   });
 
   x.textAlign='left';
-  x.strokeStyle=rule; x.lineWidth=2; x.beginPath(); x.moveTo(pad,1450); x.lineTo(W-pad,1450); x.stroke();
+  x.strokeStyle=rule; x.lineWidth=2; x.beginPath(); x.moveTo(pad,1310); x.lineTo(W-pad,1310); x.stroke();
+  x.fillStyle=ink3; x.font='700 20px Pretendard, sans-serif';
+  x.fillText('해설',pad,1350);
+  x.fillStyle=blue; x.font='700 24px Pretendard, sans-serif';
+  x.fillText('균형도 · '+r.balance.label,pad,1390);
+  x.fillStyle=ink2; x.font='400 23px Pretendard, sans-serif';
+  drawWrap(x,r.grade.d,pad,1426,W-pad*2,32,2);
+  x.strokeStyle=rule; x.lineWidth=2; x.beginPath(); x.moveTo(pad,1522); x.lineTo(W-pad,1522); x.stroke();
   x.fillStyle=ink3; x.font='400 21px Pretendard, sans-serif';
-  x.fillText('강점 · '+r.top.map(function(s){ return s.area.name+' '+fmt(s.score); }).join('   /   '),pad,1492);
-  x.fillText('보완 · '+r.low.map(function(s){ return s.area.name+' '+fmt(s.score); }).join('   /   '),pad,1530);
+  x.fillText('강점 · '+r.top.map(function(s){ return s.area.name+' '+fmt(s.score); }).join('   /   '),pad,1564);
+  x.fillText('보완 · '+r.low.map(function(s){ return s.area.name+' '+fmt(s.score); }).join('   /   '),pad,1600);
   x.fillStyle=blue; x.font='600 21px Pretendard, sans-serif';
-  x.fillText('linktr.ee/qpsbrain',pad,1580);
+  x.fillText('linktr.ee/qpsbrain',pad,1676);
   x.textAlign='right';
   x.fillStyle=ink3; x.font='400 20px Pretendard, sans-serif';
-  x.fillText('© 2026 최동규 · QPS브레인',W-pad,1580);
+  x.fillText('© 2026 최동규 · QPS브레인',W-pad,1676);
+  x.textAlign='left';
 
   return c;
 }
@@ -964,6 +1019,11 @@ function toast(msg){
   el._t=setTimeout(function(){ el.classList.remove('on'); },3200);
 }
 
+function baseName(r){
+  return '리더십ABCDE_자가진단_'+r.at.replace(/\./g,'')
+    +'_'+(r.mode==='core'?'핵심18':'정밀72');
+}
+
 function saveCard(){
   var r=S.res||computeResult(S.mode);
   try{
@@ -971,7 +1031,7 @@ function saveCard(){
     var url=c.toDataURL('image/png');
     var a=document.createElement('a');
     a.href=url;
-    a.download='리더십ABCDE_자가진단_'+r.at.replace(/\./g,'')+'.png';
+    a.download=baseName(r)+'.png';
     document.body.appendChild(a);
     a.click();
     setTimeout(function(){ if(a.parentNode) a.parentNode.removeChild(a); },6000);
@@ -980,6 +1040,308 @@ function saveCard(){
     toast('이미지를 만들지 못했습니다. 화면을 캡처해 주세요.');
   }
 }
+
+/* ── 결과 리포트 PDF (A4 1장 · 캔버스 → PDF) ────────── */
+function drawReport(r){
+  var W=1654,H=2339,M=112,CW=W-M*2;
+  var c=document.createElement('canvas'); c.width=W; c.height=H;
+  var x=c.getContext('2d');
+  var paper='#FFFFFF', ink='#12161C', ink2='#4B5563', ink3='#5F6976', blue='#0032A1', rule='#DDE3EB', dot='#DCE2EA', seal='#A5382A';
+  x.fillStyle=paper; x.fillRect(0,0,W,H);
+  var bg=x.createLinearGradient(0,0,0,300);
+  bg.addColorStop(0,'#E4E8EE'); bg.addColorStop(.55,'#F0F3F7'); bg.addColorStop(1,'#FFFFFF');
+  x.fillStyle=bg; x.fillRect(0,0,W,300);
+  x.textBaseline='alphabetic';
+
+  x.textAlign='left'; x.fillStyle=ink3; x.font='600 25px Pretendard, sans-serif';
+  x.fillText('QPS브레인 · 리더십 ABCDE 자가진단',M,140);
+  x.textAlign='right'; x.fillStyle=ink3; x.font='400 25px Pretendard, sans-serif';
+  x.fillText(r.at,W-M,140);
+  x.strokeStyle=rule; x.lineWidth=2; x.beginPath(); x.moveTo(M,196); x.lineTo(W-M,196); x.stroke();
+
+  x.textAlign='left'; x.fillStyle=ink; x.font='800 66px Hahmlet, serif';
+  x.fillText('나의 리더십 6각 진단 결과',M,326);
+  x.fillStyle=ink2; x.font='400 28px Pretendard, sans-serif';
+  x.fillText((r.mode==='core'?'핵심 진단 18문항':'정밀 진단 72문항')
+    +(r.role?' · '+r.role:'')+' · 여섯 영역 10점 만점',M,378);
+
+  x.fillStyle=blue; x.font='700 190px Hahmlet, serif';
+  x.fillText(String(r.total),M-6,566);
+  var nw=x.measureText(String(r.total)).width;
+  x.fillStyle=ink3; x.font='400 36px Pretendard, sans-serif';
+  x.fillText('/ 100',M+nw+18,566);
+  x.fillStyle=ink2; x.font='600 26px Pretendard, sans-serif';
+  x.fillText('종합 점수',M+4,616);
+
+  x.textAlign='right';
+  x.fillStyle=ink; x.font='700 44px Hahmlet, serif';
+  x.fillText(r.grade.t,W-M,500);
+  x.fillStyle=ink2; x.font='400 27px Pretendard, sans-serif';
+  x.fillText('균형도 · '+r.balance.label,W-M,548);
+  x.textAlign='left';
+  x.fillStyle=ink2; x.font='400 28px Pretendard, sans-serif';
+  drawWrap(x,r.grade.d,M,690,CW,40,2);
+
+  // 방사형 차트 (왼쪽)
+  var cx=M+330, cy=1040, R=215;
+  var rings=[3,5,8,10];
+  x.strokeStyle=dot; x.lineWidth=2;
+  rings.forEach(function(v){ x.beginPath(); x.arc(cx,cy,R*v/10,0,Math.PI*2); x.stroke(); });
+  for(var i=0;i<6;i++){
+    var sp=cpt(cx,cy,R,i);
+    x.beginPath(); x.moveTo(cx,cy); x.lineTo(sp.x,sp.y); x.stroke();
+  }
+  var vals=r.scored.map(function(s){ return typeof s.score==='number'? s.score : 0; });
+  var pts=vals.map(function(v,i){ return cpt(cx,cy,R*Math.max(0,Math.min(10,v))/10,i); });
+  x.beginPath();
+  pts.forEach(function(p,i){ if(i) x.lineTo(p.x,p.y); else x.moveTo(p.x,p.y); });
+  x.closePath();
+  x.fillStyle='rgba(0,50,161,0.10)'; x.fill();
+  x.strokeStyle=blue; x.lineWidth=4; x.lineJoin='round'; x.stroke();
+  pts.forEach(function(p){
+    x.beginPath(); x.arc(p.x,p.y,9,0,Math.PI*2);
+    x.fillStyle=paper; x.fill(); x.strokeStyle=blue; x.lineWidth=4; x.stroke();
+  });
+  AREAS.forEach(function(a,i){
+    var p=cpt(cx,cy,R+46,i), dx=Math.cos((-90+i*60)*Math.PI/180);
+    var anchor=(Math.abs(dx)<0.2)?'middle':(dx>0?'start':'end');
+    var dy=(i===0)?-18:((i===3)?26:0);
+    var sv=fmt(vals[i]);
+    x.font='700 34px "Bodoni Moda", serif'; var lw=x.measureText(a.letter).width;
+    x.font='600 28px Hahmlet, serif'; var sw=x.measureText(sv).width;
+    var gap=12, start;
+    if(anchor==='start') start=p.x;
+    else if(anchor==='end') start=p.x-(lw+gap+sw);
+    else start=p.x-(lw+gap+sw)/2;
+    x.textAlign='left';
+    x.fillStyle=blue; x.font='700 34px "Bodoni Moda", serif'; x.fillText(a.letter,start,p.y+dy);
+    x.fillStyle=ink3; x.font='600 28px Hahmlet, serif'; x.fillText(sv,start+lw+gap,p.y+dy);
+    x.textAlign=anchor; x.fillStyle=ink2; x.font='400 27px Pretendard, sans-serif';
+    x.fillText(a.name,p.x,p.y+dy+36);
+  });
+
+  // 영역별 점수 표 (오른쪽)
+  var tx=880;
+  x.textAlign='left'; x.fillStyle=ink3; x.font='700 22px Pretendard, sans-serif';
+  x.fillText('영역별 점수 · 10점 만점',tx,930);
+  x.strokeStyle=rule; x.lineWidth=1.5; x.beginPath(); x.moveTo(tx,956); x.lineTo(W-M,956); x.stroke();
+  r.scored.forEach(function(s,i){
+    var y=1004+i*64;
+    x.textAlign='left';
+    x.fillStyle=blue; x.font='700 28px "Bodoni Moda", serif';
+    x.fillText(s.area.letter,tx,y);
+    x.fillStyle=ink; x.font='600 27px Pretendard, sans-serif';
+    x.fillText(s.area.name,tx+64,y);
+    x.textAlign='right';
+    x.fillStyle=ink; x.font='600 31px Hahmlet, serif';
+    x.fillText(fmt(s.score),W-M,y);
+    x.fillStyle=dot; x.fillRect(tx+64,y+13,566,8);
+    x.fillStyle=blue; x.fillRect(tx+64,y+13,566*Math.max(0,Math.min(10,s.score||0))/10,8);
+  });
+
+  // 해설
+  x.strokeStyle=rule; x.lineWidth=2; x.beginPath(); x.moveTo(M,1430); x.lineTo(W-M,1430); x.stroke();
+  x.textAlign='left'; x.fillStyle=ink3; x.font='700 22px Pretendard, sans-serif';
+  x.fillText('해 설',M,1470);
+  x.fillStyle=blue; x.font='700 30px Pretendard, sans-serif';
+  x.fillText('균형도 · '+r.balance.label,M,1514);
+  x.fillStyle=ink2; x.font='400 28px Pretendard, sans-serif';
+  drawWrap(x,r.balance.text,M,1556,CW,40,3);
+
+  // 강점 · 보완
+  [ {items:r.top, label:'강점 TOP 2', x:M},
+    {items:r.low, label:'보완 TOP 2', x:830} ].forEach(function(box){
+    x.textAlign='left'; x.fillStyle=ink3; x.font='700 22px Pretendard, sans-serif';
+    x.fillText(box.label,box.x,1666);
+    box.items.forEach(function(s,i){
+      var y=1710+i*74, b=bandOf(s.area,s.score);
+      x.textAlign='left';
+      x.fillStyle=blue; x.font='700 27px "Bodoni Moda", serif';
+      x.fillText(s.area.letter,box.x,y);
+      x.fillStyle=ink; x.font='600 27px Pretendard, sans-serif';
+      x.fillText(s.area.name,box.x+62,y);
+      x.fillStyle=blue; x.font='600 27px Hahmlet, serif';
+      x.fillText(fmt(s.score),box.x+62+x.measureText(s.area.name).width+14,y);
+      x.fillStyle=ink3; x.font='400 22px Pretendard, sans-serif';
+      x.fillText(b.title.length>26? b.title.slice(0,25)+'…' : b.title,box.x,y+30);
+    });
+  });
+
+  // 이번 주 실행 가이드
+  var low0=r.low[0], lb=bandOf(low0.area,low0.score);
+  x.textAlign='left'; x.fillStyle=ink3; x.font='700 22px Pretendard, sans-serif';
+  x.fillText('이번 주 실행 가이드 · '+low0.area.letter+' '+low0.area.name,M,1866);
+  x.fillStyle=ink2; x.font='400 27px Pretendard, sans-serif';
+  var act=wrapLines(x,lb.action,CW);
+  if(act.length>5){ act=act.slice(0,5); act[4]=act[4]+' …'; }
+  for(var k=0;k<act.length;k++) x.fillText(act[k],M,1908+k*36);
+
+  var by=2120;
+  x.strokeStyle=rule; x.lineWidth=1.5; x.beginPath(); x.moveTo(M,by); x.lineTo(W-M,by); x.stroke();
+  x.fillStyle=ink3; x.font='400 22px Pretendard, sans-serif';
+  x.fillText('이 진단은 스스로를 점검하는 도구이며, 타인에 대한 평가나 인사 자료가 아닙니다.',M,by+44);
+  x.fillText('영역 점수는 5점 척도를 10점 만점으로, 종합 점수는 여섯 영역 평균을 100점 만점으로 환산했습니다.',M,by+78);
+  x.fillStyle=blue; x.font='600 24px Pretendard, sans-serif';
+  x.fillText('자가진단 '+SHARE_URL.replace(/^https?:\/\//,''),M,by+140);
+  x.textAlign='right'; x.fillStyle=ink3; x.font='400 21px Pretendard, sans-serif';
+  x.fillText('© 2026 최동규 · QPS브레인',W-M,by+140);
+
+  return c;
+}
+
+function b64ToBytes(b64){
+  var bin=atob(b64), n=bin.length, out=new Uint8Array(n);
+  for(var i=0;i<n;i++) out[i]=bin.charCodeAt(i);
+  return out;
+}
+
+function asciiBytes(s){
+  var out=new Uint8Array(s.length);
+  for(var i=0;i<s.length;i++) out[i]=s.charCodeAt(i)&0xff;
+  return out;
+}
+
+function pad10(n){ var s=String(n); while(s.length<10) s='0'+s; return s; }
+
+function imagePdf(jpeg,W,H){
+  var parts=[], offs=[0], pos=0;
+  function put(u){ parts.push(u); pos+=u.length; }
+  function obj(n,body){ offs[n]=pos; put(asciiBytes(n+' 0 obj\n'+body+'\nendobj\n')); }
+  put(asciiBytes('%PDF-1.4\n'));
+  obj(1,'<</Type/Catalog/Pages 2 0 R>>');
+  obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');
+  obj(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</Im0 4 0 R>>/ProcSet[/PDF/ImageC]>>/Contents 5 0 R>>');
+  offs[4]=pos;
+  put(asciiBytes('4 0 obj\n<</Type/XObject/Subtype/Image/Width '+W+'/Height '+H
+    +'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+jpeg.length+'>>\nstream\n'));
+  put(jpeg);
+  put(asciiBytes('\nendstream\nendobj\n'));
+  var cs='q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
+  obj(5,'<</Length '+cs.length+'>>\nstream\n'+cs+'\nendstream');
+  var xref=pos;
+  var xr='xref\n0 6\n0000000000 65535 f \n';
+  for(var i=1;i<=5;i++) xr+=pad10(offs[i])+' 00000 n \n';
+  xr+='trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n'+xref+'\n%%EOF\n';
+  put(asciiBytes(xr));
+  var merged=new Uint8Array(pos), o=0;
+  parts.forEach(function(p){ merged.set(p,o); o+=p.length; });
+  return merged;
+}
+
+function downloadBlob(blob,name){
+  try{
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url; a.download=name; a.rel='noopener';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){
+      if(a.parentNode) a.parentNode.removeChild(a);
+      try{ URL.revokeObjectURL(url); }catch(e){}
+    },20000);
+    return true;
+  }catch(e){ return false; }
+}
+
+function savePdf(){
+  var r=S.res||computeResult(S.mode);
+  try{
+    var c=drawReport(r);
+    var du=c.toDataURL('image/jpeg',0.92);
+    var jpeg=b64ToBytes(du.slice(du.indexOf(',')+1));
+    var pdf=imagePdf(jpeg,c.width,c.height);
+    if(!downloadBlob(new Blob([pdf],{type:'application/pdf'}),baseName(r)+'.pdf')) throw new Error('blob');
+    toast('PDF 리포트를 만들었습니다. 저장 창이 열립니다.');
+  }catch(e){
+    toast('PDF를 만들지 못했습니다. 이미지 저장을 이용해 주세요.');
+  }
+}
+
+/* ── 공유하기 ───────────────────────────────────────── */
+function shareText(r){
+  return [
+    '《리더십 ABCDE》자가진단 결과'+(r.role?' ('+r.role+')':'')+' — '+r.total+'점 · '+r.grade.t,
+    r.scored.map(function(s){ return s.area.letter+' '+s.area.name+' '+fmt(s.score); }).join(' · '),
+    '강점 '+r.top.map(function(s){ return s.area.name; }).join(', ')+' / 보완 '+r.low.map(function(s){ return s.area.name; }).join(', '),
+    '나도 진단해 보기 → '+SHARE_URL
+  ].join('\n');
+}
+
+function legacyCopy(text){
+  try{
+    var ta=document.createElement('textarea');
+    ta.value=text;
+    ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0,ta.value.length);
+    var ok=document.execCommand('copy');
+    document.body.removeChild(ta);
+    return !!ok;
+  }catch(e){ return false; }
+}
+
+function copyShare(text){
+  var done=function(){ toast('링크가 복사되었습니다.'); };
+  /* 1) 예전 방식이 먼저: 미니앱 웹뷰처럼 Clipboard API 가 없는 화면에서도 동작한다. */
+  if(legacyCopy(text)){ done(); return; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){ showCopySheet(text); });
+    return;
+  }
+  showCopySheet(text);
+}
+
+function showCopySheet(text){
+  var el=document.getElementById('copysheet');
+  if(!el){
+    el=document.createElement('div');
+    el.id='copysheet'; el.className='cs';
+    document.body.appendChild(el);
+  }
+  el.innerHTML='<div class="cs-box">'
+   +'<p class="cs-h">복사를 자동으로 하지 못했습니다. 아래 문구를 길게 눌러 복사해 주세요.</p>'
+   +'<div class="cs-t">'+esc(text)+'</div>'
+   +'<button class="wide" data-act="cs-close">닫기</button></div>';
+  el.classList.add('on');
+}
+
+function hideCopySheet(){
+  var el=document.getElementById('copysheet');
+  if(el) el.classList.remove('on');
+}
+
+function dataUrlToFile(dataUrl,name){
+  var jpeg=dataUrl.indexOf('image/jpeg')>=0;
+  var bytes=b64ToBytes(dataUrl.slice(dataUrl.indexOf(',')+1));
+  return new File([bytes],name,{type:jpeg?'image/jpeg':'image/png'});
+}
+
+function shareResult(){
+  var r=S.res||computeResult(S.mode);
+  var text=shareText(r);
+  var title='《리더십 ABCDE》자가진단 결과';
+  if(navigator.share){
+    var payload={title:title, text:text};
+    try{
+      var c=drawCard(r);
+      var file=dataUrlToFile(c.toDataURL('image/png'),baseName(r)+'.png');
+      if(file && navigator.canShare && navigator.canShare({files:[file]})) payload.files=[file];
+    }catch(e){}
+    var fail=function(err){
+      if(err && err.name==='AbortError') return;
+      copyShare(text);
+    };
+    try{
+      var pr=navigator.share(payload);
+      if(pr && pr.catch) pr.catch(fail);
+      return;
+    }catch(e){ /* 지원되지 않는 형식이면 복사로 넘어간다 */ }
+  }
+  copyShare(text);
+}
+
 
 /* ── 이벤트 ─────────────────────────────────────────── */
 document.addEventListener('click',function(e){
@@ -995,6 +1357,9 @@ document.addEventListener('click',function(e){
   else if(act==='prev'){ if(S.idx===0){ S.screen='home'; render(); } else { S.idx--; render(); } }
   else if(act==='home'){ S.screen='home'; S.confirmRestart=false; render(); }
   else if(act==='lastresult'){ S.mode=getMeta('last_mode')||'core'; S.res=computeResult(S.mode); S.screen='result'; render(); }
+  else if(act==='pdf'){ savePdf(); }
+  else if(act==='share'){ shareResult(); }
+  else if(act==='cs-close'){ hideCopySheet(); }
   else if(act==='restart'){ handleRestart(); }
   else if(act==='tosfull'){ start('full'); }
   else if(act==='card'){ saveCard(); }
